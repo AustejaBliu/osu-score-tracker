@@ -1,0 +1,62 @@
+<%- include('../partials/header') %>
+
+<section class="hero">
+  <h1>Sek savo <span class="accent">osu!</span> progresą</h1>
+  <p class="lead">
+    Įrašyk savo rezultatus tikruose osu! beatmap'uose, matyk tikslumo vidurkį, rangų pasiskirstymą
+    ir kiek liko iki tavo tikslo.
+  </p>
+  <p class="hero-actions">
+    <a class="btn" href="/registracija">Susikurti paskyrą</a>
+    <a class="btn btn-ghost" href="/beatmaps">Naršyti beatmap'us</a>
+  </p>
+</section>
+
+<section aria-labelledby="stats-heading">
+  <h2 id="stats-heading" class="visually-hidden">Statistika</h2>
+  <ul class="stat-grid">
+    <li class="stat"><span class="stat-value"><%= overview.beatmapsets %></span><span class="stat-label">dainų</span></li>
+    <li class="stat"><span class="stat-value"><%= overview.beatmaps %></span><span class="stat-label">sudėtingumų</span></li>
+    <li class="stat"><span class="stat-value"><%= overview.scores %></span><span class="stat-label">rezultatų</span></li>
+    <li class="stat"><span class="stat-value"><%= overview.players %></span><span class="stat-label">žaidėjų</span></li>
+  </ul>
+</section>
+
+<section aria-labelledby="latest-heading">
+  <h2 id="latest-heading">Naujausi rezultatai</h2>
+  <% if (latestScores.length === 0) { %>
+    <p class="empty-state">Kol kas rezultatų nėra.</p>
+  <% } else { %>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Žaidėjas</th>
+            <th scope="col">Beatmap'as</th>
+            <th scope="col">★</th>
+            <th scope="col">Tikslumas</th>
+            <th scope="col">Rangas</th>
+            <th scope="col">Data</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% for (const s of latestScores) { %>
+            <tr>
+              <td><%= s.username %></td>
+              <td>
+                <a href="/beatmaps/<%= s.set_id %>"><%= s.artist %> – <%= s.title %></a>
+                <span class="muted">[<%= s.difficulty_name %>]</span>
+              </td>
+              <td><%= s.star_rating.toFixed(2) %></td>
+              <td><%= s.accuracy.toFixed(2) %> %</td>
+              <td><%- include('../partials/grade', { grade: s.grade }) %></td>
+              <td><time datetime="<%= s.played_at %>"><%= s.played_at %></time></td>
+            </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+</section>
+
+<%- include('../partials/footer') %>

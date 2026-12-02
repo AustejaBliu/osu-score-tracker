@@ -1,0 +1,36 @@
+<%- include('../partials/header') %>
+
+<article class="prose">
+  <h1>Apie projektą</h1>
+  <p>
+    <strong><%= site.name %></strong> – tai platforma osu! žaidėjams, norintiems sekti savo rezultatus
+    ir progresą. Žaidėjas įrašo savo bandymus (300/100/50/miss), o sistema pati apskaičiuoja tikslumą
+    ir rangą pagal oficialias osu!standard taisykles.
+  </p>
+
+  <h2>Kam skirta</h2>
+  <ul>
+    <li><strong>Svečiams</strong> – naršyti beatmap'us ir jų lyderių lenteles.</li>
+    <li><strong>Žaidėjams</strong> – įrašyti, redaguoti ir šalinti savo rezultatus, matyti statistiką ir progresą link tikslo.</li>
+    <li><strong>Administratoriams</strong> – tvarkyti beatmap'ų katalogą (tik tikri osu! beatmap'ai).</li>
+  </ul>
+
+  <h2>Apribojimai</h2>
+  <ul>
+    <li>Palaikomas tik osu!standard režimas.</li>
+    <li>Rezultatai įrašomi be modifikatorių (HD, DT ir kt.).</li>
+    <li>Taškų skaičių įveda žaidėjas – jis nėra skaičiuojamas.</li>
+  </ul>
+
+  <h2>Autorė</h2>
+  <p>
+    <%= site.author %>, <%= site.year %> m.<br>
+    El. paštas: <a href="mailto:<%= site.email %>"><%= site.email %></a>
+  </p>
+  <p class="muted">
+    Projektas parengtas „Informacijos pateikimo internete technologijų“ kurso praktiniam darbui II.
+    Tai neoficialus projektas, nesusijęs su ppy Pty Ltd.
+  </p>
+</article>
+
+<%- include('../partials/footer') %>

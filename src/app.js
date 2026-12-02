@@ -1,0 +1,70 @@
+// Programos įėjimo taškas: Express konfigūracija, tarpinė programinė įranga ir maršrutai.
+const path = require('node:path');
+const express = require('express');
+const session = require('express-session');
+const helmet = require('helmet');
+const config = require('./config');
+
+const app = express();
+
+app.set('view engine', 'ejs');
+app.set('views', path.join(__dirname, 'views'));
+app.disable('x-powered-by');
+
+// Saugumo antraštės (CSP, X-Frame-Options ir kt.).
+// upgrade-insecure-requests išjungiamas lokaliai, nes localhost veikia per HTTP.
+app.use(helmet({
+  contentSecurityPolicy: {
+    directives: { upgradeInsecureRequests: config.isProduction ? [] : null },
+  },
+}));
+app.use(express.static(path.join(config.rootDir, 'public')));
+app.use(express.urlencoded({ extended: false, limit: '20kb' }));
+
+app.use(session({
+  name: 'sid',
+  secret: config.sessionSecret,
+  resave: false,
+  saveUninitialized: false,
+  cookie: {
+    httpOnly: true,           // JavaScript negali perskaityti sesijos slapuko
+    sameSite: 'lax',          // papildoma apsauga nuo CSRF
+    secure: config.isProduction,
+    maxAge: 1000 * 60 * 60 * 4, // 4 val.
+  },
+}));
+
+// Kintamieji, prieinami visuose šablonuose
+app.use((req, res, next) => {
+  res.locals.site = config.site;
+  res.locals.currentPath = req.path;
+  res.locals.currentUser = null; // bus nustatyta įgyvendinus prisijungimą
+  res.locals.theme = 'light';    // bus skaitoma iš slapuko
+  next();
+});
+
+app.use('/', require('./routes/pages'));
+
+// 404 – maršrutas nerastas
+app.use((req, res) => {
+  res.status(404).render('pages/error', {
+    title: 'Puslapis nerastas',
+    status: 404,
+    message: 'Tokio puslapio nėra. Patikrinkite adresą arba grįžkite į pradžią.',
+  });
+});
+
+// 500 – netikėta klaida. Naudotojui nerodome techninių detalių, tik registruojame serveryje.
+app.use((err, req, res, next) => {
+  console.error(`[${new Date().toISOString()}] ${req.method} ${req.originalUrl}`, err);
+  if (res.headersSent) return next(err);
+  res.status(500).render('pages/error', {
+    title: 'Serverio klaida',
+    status: 500,
+    message: 'Įvyko netikėta klaida. Bandykite dar kartą vėliau.',
+  });
+});
+
+app.listen(config.port, () => {
+  console.log(`Serveris veikia: http://localhost:${config.port}`);
+});
