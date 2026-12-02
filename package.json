@@ -1,0 +1,24 @@
+{
+  "name": "osu-score-tracker",
+  "version": "0.1.0",
+  "description": "osu! rezultatų, sudėtingumo lygių ir asmeninio progreso platforma (PD2)",
+  "private": true,
+  "main": "src/app.js",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/app.js",
+    "dev": "node --disable-warning=ExperimentalWarning --watch src/app.js",
+    "db:reset": "node --disable-warning=ExperimentalWarning database/reset.js",
+    "test": "node --test \"tests/**/*.test.js\""
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0",
+    "helmet": "^8.3.0"
+  }
+}
