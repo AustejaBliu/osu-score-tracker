@@ -2,11 +2,13 @@
 const path = require('node:path');
 const express = require('express');
 const session = require('express-session');
+const cookieParser = require('cookie-parser');
 const helmet = require('helmet');
 const config = require('./config');
 const { loadUser } = require('./middleware/auth');
 const { csrfProtection, exposeToken } = require('./middleware/csrf');
 const flash = require('./middleware/flash');
+const { THEMES } = require('./routes/pages');
 
 const app = express();
 
@@ -24,6 +26,7 @@ app.use(helmet({
 }));
 app.use(express.static(path.join(config.rootDir, 'public')));
 app.use(express.urlencoded({ extended: false, limit: '20kb' }));
+app.use(cookieParser());
 
 app.use(session({
   name: 'sid',
@@ -42,7 +45,10 @@ app.use(session({
 app.use((req, res, next) => {
   res.locals.site = config.site;
   res.locals.currentPath = req.path;
-  res.locals.theme = 'light'; // bus skaitoma iš slapuko
+  // Kur grįžti po temos keitimo: po POST (pvz., formos su klaidomis) – į pradžią
+  res.locals.currentUrl = req.method === 'GET' ? req.originalUrl : '/';
+  // Tema iš slapuko; leidžiamos tik žinomos reikšmės
+  res.locals.theme = THEMES.includes(req.cookies.theme) ? req.cookies.theme : 'light';
   next();
 });
 
@@ -51,11 +57,12 @@ app.use(flash);        // vienkartiniai pranešimai
 app.use(exposeToken);  // csrfToken() šablonuose
 app.use(csrfProtection); // visi POST/PUT/DELETE turi turėti galiojantį CSRF žetoną
 
-app.use('/', require('./routes/pages'));
+app.use('/', require('./routes/pages').router);
 app.use('/', require('./routes/auth'));
 app.use('/', require('./routes/account'));
 app.use('/', require('./routes/beatmaps'));
 app.use('/', require('./routes/scores'));
+app.use('/admin', require('./routes/admin'));
 
 // 404 – maršrutas nerastas
 app.use((req, res) => {

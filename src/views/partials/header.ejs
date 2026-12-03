@@ -11,7 +11,18 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="logo" href="/"><span class="logo-dot" aria-hidden="true"></span><%= site.name %></a>
+      <div class="header-brand">
+        <a class="logo" href="/"><span class="logo-dot" aria-hidden="true"></span><%= site.name %></a>
+        <form action="/tema" method="post" class="inline-form theme-form">
+          <input type="hidden" name="_csrf" value="<%= csrfToken() %>">
+          <input type="hidden" name="back" value="<%= currentUrl %>">
+          <input type="hidden" name="theme" value="<%= theme === 'dark' ? 'light' : 'dark' %>">
+          <button type="submit" class="theme-toggle" aria-label="<%= theme === 'dark' ? 'Įjungti šviesią temą' : 'Įjungti tamsią temą' %>">
+            <span aria-hidden="true"><%= theme === 'dark' ? '☀' : '☾' %></span>
+            <span class="theme-label"><%= theme === 'dark' ? 'Šviesi' : 'Tamsi' %></span>
+          </button>
+        </form>
+      </div>
       <%
         const nav = [
           { href: '/', label: 'Pradžia' },
