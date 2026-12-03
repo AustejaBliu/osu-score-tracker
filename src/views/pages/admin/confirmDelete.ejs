@@ -1,0 +1,26 @@
+<%- include('../../partials/header') %>
+
+<section class="form-page">
+  <h1><%= title %>?</h1>
+
+  <% if (scoreCount > 0) { %>
+    <div class="alert alert-error" role="alert">
+      <p>Ištrinti negalima: šiame įraše yra <strong><%= scoreCount %></strong> žaidėjų rezultatų.
+      Kad neliktų „našlaičių“ įrašų, pirmiausia turi būti pašalinti rezultatai.</p>
+    </div>
+    <p><a class="btn btn-ghost" href="<%= back %>">Grįžti atgal</a></p>
+  <% } else { %>
+    <div class="alert alert-error" role="alert">
+      <p>Bus ištrinta: <strong><%= what %></strong>.</p>
+      <% if (details) { %><p><%= details %></p><% } %>
+      <p>Šio veiksmo <strong>atšaukti nebus galima</strong>.</p>
+    </div>
+    <form action="<%= action %>" method="post" class="form-actions">
+      <input type="hidden" name="_csrf" value="<%= csrfToken() %>">
+      <button type="submit" class="btn btn-danger">Taip, ištrinti</button>
+      <a href="<%= back %>">Ne, grįžti atgal</a>
+    </form>
+  <% } %>
+</section>
+
+<%- include('../../partials/footer') %>

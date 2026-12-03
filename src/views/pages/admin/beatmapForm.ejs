@@ -1,0 +1,60 @@
+<%- include('../../partials/header') %>
+
+<nav aria-label="Kelias" class="breadcrumbs">
+  <a href="/admin">Administravimas</a> <span aria-hidden="true">›</span>
+  <a href="/admin/beatmaps">Katalogas</a> <span aria-hidden="true">›</span>
+  <a href="/admin/beatmaps/<%= set.id %>"><%= set.title %></a> <span aria-hidden="true">›</span>
+  <span><%= beatmap ? beatmap.difficulty_name : 'Naujas sudėtingumas' %></span>
+</nav>
+
+<section class="form-page form-page-wide">
+  <h1><%= title %></h1>
+  <p class="muted"><%= set.artist %> – <%= set.title %>. Laukai, pažymėti <span class="req">*</span>, yra privalomi.</p>
+
+  <% if (locked) { %>
+    <div class="alert alert-info">
+      Šiame sudėtingume yra <%= beatmap.score_count %> rezultat<%= beatmap.score_count === 1 ? 'as' : 'ai' %>,
+      todėl <strong>objektų skaičiaus ir max combo</strong> keisti negalima – kitaip esami rezultatai taptų neteisingi.
+    </div>
+  <% } %>
+
+  <%- include('../../partials/errorSummary', { errors }) %>
+
+  <form action="<%= beatmap ? `/admin/sudetingumai/${beatmap.id}` : `/admin/beatmaps/${set.id}/sudetingumai` %>" method="post" class="form-card">
+    <input type="hidden" name="_csrf" value="<%= csrfToken() %>">
+
+    <%- include('../../partials/field', {
+      name: 'osu_beatmap_id', label: 'osu! beatmap ID', value: values.osu_beatmap_id, error: errors.osu_beatmap_id,
+      required: true, hint: 'Skaičius po # adrese: osu.ppy.sh/beatmapsets/…#osu/ID',
+      attrs: 'inputmode="numeric" pattern="[0-9]+"', autocomplete: 'off',
+    }) %>
+    <%- include('../../partials/field', {
+      name: 'difficulty_name', label: 'Sudėtingumo pavadinimas', value: values.difficulty_name,
+      error: errors.difficulty_name, required: true, hint: 'Pvz.: Hard, Insane, FOUR DIMENSIONS',
+      attrs: 'maxlength="80"', autocomplete: 'off',
+    }) %>
+    <div class="hits-grid hits-grid-3">
+      <%- include('../../partials/field', {
+        name: 'star_rating', label: 'Žvaigždės ★', value: values.star_rating, error: errors.star_rating,
+        required: true, hint: null, attrs: 'inputmode="decimal"', autocomplete: 'off',
+      }) %>
+      <%- include('../../partials/field', {
+        name: 'object_count', label: 'Objektų skaičius', value: values.object_count, error: errors.object_count,
+        required: true, hint: 'circles + sliders + spinners',
+        attrs: 'inputmode="numeric" pattern="[0-9]+"' + (locked ? ' readonly' : ''), autocomplete: 'off',
+      }) %>
+      <%- include('../../partials/field', {
+        name: 'max_combo', label: 'Max combo', value: values.max_combo, error: errors.max_combo,
+        required: true, hint: null,
+        attrs: 'inputmode="numeric" pattern="[0-9]+"' + (locked ? ' readonly' : ''), autocomplete: 'off',
+      }) %>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn"><%= beatmap ? 'Išsaugoti pakeitimus' : 'Pridėti sudėtingumą' %></button>
+      <a href="/admin/beatmaps/<%= set.id %>">Atšaukti</a>
+    </div>
+  </form>
+</section>
+
+<%- include('../../partials/footer') %>

@@ -55,4 +55,30 @@ function validateLogin(body) {
   return { values, password, errors };
 }
 
-module.exports = { validateRegistration, validateLogin, PASSWORD_MIN };
+// Profilio redagavimas: el. paštas ir (nebūtinas) tikslumo tikslas
+function validateProfile(body) {
+  const values = {
+    email: str(body.email).trim().toLowerCase(),
+    target_accuracy: str(body.target_accuracy).trim().replace(',', '.'),
+  };
+  const errors = {};
+
+  if (!values.email) {
+    errors.email = 'Įveskite el. pašto adresą.';
+  } else if (values.email.length > 254 || !EMAIL_RE.test(values.email)) {
+    errors.email = 'Neteisingas el. pašto formatas, pvz.: vardas@pastas.lt';
+  }
+
+  let target = null;
+  if (values.target_accuracy !== '') {
+    target = Number(values.target_accuracy);
+    if (!/^\d{1,3}(\.\d{1,2})?$/.test(values.target_accuracy) || target < 50 || target > 100) {
+      errors.target_accuracy = 'Tikslas: skaičius nuo 50 iki 100 (iki 2 skaičių po kablelio) arba tuščia.';
+      target = null;
+    }
+  }
+
+  return { values, errors, data: { email: values.email, target_accuracy: target } };
+}
+
+module.exports = { validateRegistration, validateLogin, validateProfile, PASSWORD_MIN };

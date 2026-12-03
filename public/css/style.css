@@ -137,6 +137,16 @@ a:hover { text-decoration-thickness: 2px; }
 .btn-ghost { background: transparent; color: var(--accent); }
 .btn-small { padding: 0.3rem 0.9rem; font-size: 0.9rem; }
 
+.header-brand { display: flex; align-items: center; gap: 1rem; }
+.theme-toggle {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  font: inherit; font-size: 0.85rem; cursor: pointer;
+  color: var(--muted); background: var(--surface-2);
+  border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.2rem 0.7rem;
+}
+.theme-toggle:hover { color: var(--text); }
+
 /* ===== Prisijungusio naudotojo blokas navigacijoje ===== */
 .nav-user { display: flex; align-items: center; gap: 0.5rem; }
 .inline-form { display: inline; margin: 0; }
@@ -273,6 +283,40 @@ legend { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.6rem; padding: 0;
 .explain h2 { margin-top: 0; }
 .formula { font-family: ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
 
+.hits-grid-3 { grid-template-columns: repeat(3, 1fr); }
+.danger-zone {
+  margin-top: 2rem; padding: 1rem 1.25rem;
+  border: 1px solid var(--error-text); border-radius: var(--radius);
+}
+.danger-zone h2 { margin-top: 0; }
+code { background: var(--surface-2); padding: 0.05rem 0.3rem; border-radius: 4px; }
+
+/* ===== Profilis: progresas ir rangų pasiskirstymas ===== */
+.progress-row { display: flex; align-items: center; gap: 0.75rem; }
+progress {
+  flex: 1; height: 1.1rem; max-width: 32rem;
+  appearance: none; border: none; border-radius: 999px; overflow: hidden;
+  background: var(--surface-2);
+}
+progress::-webkit-progress-bar { background: var(--surface-2); border-radius: 999px; }
+progress::-webkit-progress-value { background: var(--accent); border-radius: 999px; }
+progress::-moz-progress-bar { background: var(--accent); border-radius: 999px; }
+.progress-value { font-weight: 700; color: var(--accent); }
+.ok-text { color: var(--success-text); }
+
+.grade-dist { max-width: 32rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.grade-dist th, .grade-dist td { padding: 0.35rem 0.8rem; }
+.bar-cell { width: 70%; }
+.bar { display: block; height: 0.9rem; border-radius: 4px; }
+.bar-ss { background: #8a6d00; } .bar-s { background: #a35c00; } .bar-a { background: #2e7d32; }
+.bar-b { background: #1565c0; } .bar-c { background: #6a1b9a; } .bar-d { background: #b71c1c; }
+
+/* ===== Spausdinama ataskaita ===== */
+.report-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+.report-brand { margin: 0; font-weight: 700; color: var(--accent); }
+.report-header h1 { margin: 0.25rem 0 1rem; }
+.report-footer { margin-top: 2rem; font-size: 0.9rem; }
+
 /* ===== Aprašų sąrašas (profilis, detalės) ===== */
 .details {
   display: grid; grid-template-columns: max-content 1fr; gap: 0.5rem 1.5rem;
@@ -360,12 +404,29 @@ tbody tr:last-child td { border-bottom: none; }
   .details dd { margin-bottom: 0.6rem; }
   .hits-grid { grid-template-columns: repeat(2, 1fr); }
   .table-wrap td:first-child { min-width: 11rem; }
+  .hits-grid-3 { grid-template-columns: 1fr; }
+  .header-brand { width: 100%; justify-content: space-between; }
 }
 
 /* ===== Spausdinimas ===== */
 @media print {
-  .site-header, .site-footer, .skip-link, .btn, .no-print { display: none !important; }
-  body { background: #fff; color: #000; }
+  /* Spausdinant visada šviesios spalvos, net jei pasirinkta tamsi tema */
+  :root, [data-theme="dark"] {
+    --bg: #fff; --surface: #fff; --surface-2: #f2f2f2; --text: #000; --muted: #444;
+    --border: #bbb; --accent: #000; --accent-soft: #eee;
+    --success-text: #000; --error-text: #000;
+  }
+  .site-header, .site-footer, .skip-link, .btn, .no-print, .alert { display: none !important; }
+  body { background: #fff; color: #000; font-size: 11pt; }
+  main { padding: 0; }
+  .container { width: 100%; }
   a { color: #000; text-decoration: none; }
-  .table-wrap { overflow: visible; border: none; }
+  .table-wrap { overflow: visible; border: 1px solid #bbb; }
+  .stat, .explain, .details, .card { box-shadow: none; }
+  .stat-grid { grid-template-columns: repeat(4, 1fr); }
+  h2 { break-after: avoid; margin-top: 1.25rem; }
+  tr, .stat, .explain { break-inside: avoid; }
+  thead { display: table-header-group; } /* antraštė kartojama kiekviename puslapyje */
+  .grade, .bar { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  progress { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }

@@ -1,0 +1,120 @@
+<%- include('../../partials/header') %>
+
+<nav aria-label="Kelias" class="breadcrumbs">
+  <a href="/admin">Administravimas</a> <span aria-hidden="true">›</span>
+  <a href="/admin/beatmaps">Katalogas</a> <span aria-hidden="true">›</span>
+  <span><%= set ? set.title : 'Nauja daina' %></span>
+</nav>
+
+<div class="page-head">
+  <h1><%= title %></h1>
+  <% if (set) { %><a href="/beatmaps/<%= set.id %>">Vieša peržiūra</a><% } %>
+</div>
+
+<section class="form-page form-page-wide">
+  <% if (!set) { %>
+    <p class="muted">
+      Duomenis paimkite iš osu! beatmap'o puslapio: ID yra adrese <code>osu.ppy.sh/beatmapsets/<strong>ID</strong></code>.
+      Laukai, pažymėti <span class="req">*</span>, yra privalomi.
+    </p>
+  <% } %>
+  <%- include('../../partials/errorSummary', { errors }) %>
+
+  <form action="<%= set ? `/admin/beatmaps/${set.id}` : '/admin/beatmaps' %>" method="post" class="form-card">
+    <input type="hidden" name="_csrf" value="<%= csrfToken() %>">
+
+    <%- include('../../partials/field', {
+      name: 'osu_set_id', label: 'osu! beatmapset ID', value: values.osu_set_id, error: errors.osu_set_id,
+      required: true, hint: 'Pvz.: 292301', attrs: 'inputmode="numeric" pattern="[0-9]+"', autocomplete: 'off',
+    }) %>
+    <%- include('../../partials/field', {
+      name: 'artist', label: 'Atlikėjas', value: values.artist, error: errors.artist, required: true, hint: null,
+      attrs: 'maxlength="200"', autocomplete: 'off',
+    }) %>
+    <%- include('../../partials/field', {
+      name: 'title', label: 'Pavadinimas', value: values.title, error: errors.title, required: true, hint: null,
+      attrs: 'maxlength="200"', autocomplete: 'off',
+    }) %>
+    <%- include('../../partials/field', {
+      name: 'mapper', label: 'Maperis', value: values.mapper, error: errors.mapper, required: true, hint: null,
+      attrs: 'maxlength="50"', autocomplete: 'off',
+    }) %>
+    <div class="hits-grid hits-grid-3">
+      <%- include('../../partials/field', {
+        name: 'bpm', label: 'BPM', value: values.bpm, error: errors.bpm, required: true, hint: null,
+        attrs: 'inputmode="decimal"', autocomplete: 'off',
+      }) %>
+      <%- include('../../partials/field', {
+        name: 'length', label: 'Trukmė', value: values.length, error: errors.length, required: true,
+        hint: 'm:ss, pvz. 4:09', attrs: 'pattern="[0-9]{1,2}:[0-5][0-9]|[0-9]{1,4}"', autocomplete: 'off',
+      }) %>
+      <div class="field<%= errors.status ? ' has-error' : '' %>">
+        <label for="f-status">Statusas <span aria-hidden="true" class="req">*</span></label>
+        <select id="f-status" name="status" required <% if (errors.status) { %>aria-invalid="true" aria-describedby="f-status-error"<% } %>>
+          <% for (const s of statuses) { %>
+            <option value="<%= s %>" <%= values.status === s ? 'selected' : '' %>><%= fmt.status(s) %></option>
+          <% } %>
+        </select>
+        <% if (errors.status) { %><p class="field-error" id="f-status-error"><%= errors.status %></p><% } %>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn"><%= set ? 'Išsaugoti pakeitimus' : 'Pridėti dainą' %></button>
+      <a href="/admin/beatmaps">Atšaukti</a>
+    </div>
+  </form>
+</section>
+
+<% if (set) { %>
+  <section aria-labelledby="diffs-heading">
+    <div class="page-head">
+      <h2 id="diffs-heading">Sudėtingumai</h2>
+      <a class="btn btn-small" href="/admin/beatmaps/<%= set.id %>/sudetingumai/naujas">+ Pridėti sudėtingumą</a>
+    </div>
+    <% if (set.beatmaps.length === 0) { %>
+      <p class="empty-state">Ši daina dar neturi sudėtingumų – žaidėjai negali jai įrašyti rezultatų.</p>
+    <% } else { %>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Sudėtingumas</th><th scope="col">osu! ID</th><th scope="col">★</th>
+              <th scope="col">Objektai</th><th scope="col">Max combo</th><th scope="col">Rezultatų</th>
+              <th scope="col"><span class="visually-hidden">Veiksmai</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% for (const b of set.beatmaps) { %>
+              <tr>
+                <td><%= b.difficulty_name %></td>
+                <td><%= b.osu_beatmap_id %></td>
+                <td><%= fmt.stars(b.star_rating) %></td>
+                <td><%= fmt.number(b.object_count) %></td>
+                <td><%= fmt.number(b.max_combo) %></td>
+                <td><%= b.score_count %></td>
+                <td class="row-actions">
+                  <a href="/admin/sudetingumai/<%= b.id %>/redaguoti">Redaguoti<span class="visually-hidden"> – <%= b.difficulty_name %></span></a>
+                  <% if (b.score_count === 0) { %>
+                    <a href="/admin/sudetingumai/<%= b.id %>/trinti" class="danger-link">Trinti<span class="visually-hidden"> – <%= b.difficulty_name %></span></a>
+                  <% } %>
+                </td>
+              </tr>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
+    <% } %>
+  </section>
+
+  <section aria-labelledby="danger-heading" class="danger-zone">
+    <h2 id="danger-heading">Dainos šalinimas</h2>
+    <% if (set.beatmaps.some((b) => b.score_count > 0)) { %>
+      <p class="muted">Šios dainos ištrinti negalima, nes jos sudėtingumuose yra žaidėjų rezultatų.</p>
+    <% } else { %>
+      <a class="btn btn-danger" href="/admin/beatmaps/<%= set.id %>/trinti">Ištrinti dainą</a>
+    <% } %>
+  </section>
+<% } %>
+
+<%- include('../../partials/footer') %>

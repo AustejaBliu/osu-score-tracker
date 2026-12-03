@@ -16,6 +16,9 @@ Praktinis darbas II, „Informacijos pateikimo internete technologijos“, 2026 
 | bcryptjs | 3 | slaptažodžių maišymas |
 | express-session | 1.19 | sesijos |
 | helmet | 8 | HTTP saugumo antraštės |
+| csrf-sync | 4 | CSRF apsauga (Synchronizer Token Pattern) |
+| multer | 2 | ekrano nuotraukų įkėlimas |
+| cookie-parser | 1.4 | temos slapuko skaitymas |
 
 ## Diegimas ir paleidimas
 
@@ -56,6 +59,16 @@ uploads/            įkeltos ekrano nuotraukos (nepasiekiamos tiesiogiai)
 tests/              automatizuoti testai
 docs/               diagramos ir ataskaita
 ```
+
+## Funkcijos
+
+| Rolė | Galimybės |
+|---|---|
+| Svečias | beatmap'ų paieška (pavadinimas, ★ intervalas, statusas), lyderių lentelės, rezultatų peržiūra, tema |
+| Žaidėjas | savo rezultatų CRUD su ekrano nuotrauka, paieška (daina, rangas, min. tikslumas, min. ★), profilis su progresu link tikslo, spausdinama suvestinė |
+| Administratorius | beatmapset'ų ir sudėtingumų CRUD, rezultatų moderavimas, žaidėjų šalinimas |
+
+Pagrindiniai adresai: `/beatmaps`, `/mano-rezultatai`, `/rezultatai/naujas`, `/profilis`, `/profilis/ataskaita`, `/admin`.
 
 ## Duomenų bazė
 

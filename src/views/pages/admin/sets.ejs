@@ -1,0 +1,48 @@
+<%- include('../../partials/header') %>
+
+<nav aria-label="Kelias" class="breadcrumbs"><a href="/admin">Administravimas</a> <span aria-hidden="true">›</span> <span>Katalogas</span></nav>
+
+<div class="page-head">
+  <h1>Beatmap'ų katalogas</h1>
+  <a class="btn" href="/admin/beatmaps/naujas">+ Nauja daina</a>
+</div>
+
+<% if (sets.length === 0) { %>
+  <p class="empty-state">Katalogas tuščias. <a href="/admin/beatmaps/naujas">Pridėkite pirmą dainą</a>.</p>
+<% } else { %>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Daina</th>
+          <th scope="col">osu! ID</th>
+          <th scope="col">Statusas</th>
+          <th scope="col">Sudėtingumų</th>
+          <th scope="col">Rezultatų</th>
+          <th scope="col"><span class="visually-hidden">Veiksmai</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% for (const s of sets) { %>
+          <tr>
+            <td><a href="/admin/beatmaps/<%= s.id %>"><%= s.artist %> – <%= s.title %></a></td>
+            <td><%= s.osu_set_id %></td>
+            <td><span class="status-badge status-<%= s.status %>"><%= fmt.status(s.status) %></span></td>
+            <td><%= s.diff_count %><% if (s.diff_count === 0) { %> <span class="field-error">(nėra)</span><% } %></td>
+            <td><%= s.score_count %></td>
+            <td class="row-actions">
+              <a href="/admin/beatmaps/<%= s.id %>">Redaguoti<span class="visually-hidden"> – <%= s.title %></span></a>
+              <% if (s.score_count === 0) { %>
+                <a href="/admin/beatmaps/<%= s.id %>/trinti" class="danger-link">Trinti<span class="visually-hidden"> – <%= s.title %></span></a>
+              <% } else { %>
+                <span class="muted" title="Turi rezultatų">Trinti negalima</span>
+              <% } %>
+            </td>
+          </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+<% } %>
+
+<%- include('../../partials/footer') %>
