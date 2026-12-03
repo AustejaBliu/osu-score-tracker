@@ -1,0 +1,16 @@
+<%- include('../partials/header') %>
+
+<h1>Mano profilis</h1>
+
+<dl class="details">
+  <dt>Naudotojo vardas</dt><dd><%= currentUser.username %></dd>
+  <dt>El. paštas</dt><dd><%= currentUser.email %></dd>
+  <dt>Rolė</dt><dd><%= currentUser.role === 'admin' ? 'Administratorius' : 'Žaidėjas' %></dd>
+  <dt>Tikslumo tikslas</dt>
+  <dd><%= currentUser.target_accuracy != null ? currentUser.target_accuracy + ' %' : 'nenustatytas' %></dd>
+  <dt>Užsiregistravo</dt><dd><time datetime="<%= currentUser.created_at %>"><%= currentUser.created_at.slice(0, 10) %></time></dd>
+</dl>
+
+<p class="empty-state">Čia bus tavo statistika: vidutinis tikslumas, progresas link tikslo ir geriausi rezultatai.</p>
+
+<%- include('../partials/footer') %>

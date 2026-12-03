@@ -1,0 +1,15 @@
+<%- include('../partials/header') %>
+
+<h1>Administravimas</h1>
+<p class="muted">Šis puslapis matomas tik administratoriams.</p>
+
+<ul class="stat-grid">
+  <li class="stat"><span class="stat-value"><%= overview.beatmapsets %></span><span class="stat-label">dainų</span></li>
+  <li class="stat"><span class="stat-value"><%= overview.beatmaps %></span><span class="stat-label">sudėtingumų</span></li>
+  <li class="stat"><span class="stat-value"><%= overview.scores %></span><span class="stat-label">rezultatų</span></li>
+  <li class="stat"><span class="stat-value"><%= overview.players %></span><span class="stat-label">žaidėjų</span></li>
+</ul>
+
+<p class="empty-state">Čia bus beatmap'ų katalogo valdymas ir rezultatų moderavimas.</p>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,24 @@
+<%#
+  Formos laukas su etikete, užuomina ir klaidos pranešimu.
+  Parametrai: name, label, type, value, error, hint, autocomplete, required, attrs (papildomi atributai tekstu)
+%>
+<%
+  const fieldId = 'f-' + name;
+  const describedBy = [hint ? fieldId + '-hint' : null, error ? fieldId + '-error' : null].filter(Boolean).join(' ');
+%>
+<div class="field<%= error ? ' has-error' : '' %>">
+  <label for="<%= fieldId %>"><%= label %><% if (typeof required !== 'undefined' && required) { %> <span aria-hidden="true" class="req">*</span><% } %></label>
+  <input
+    id="<%= fieldId %>"
+    name="<%= name %>"
+    type="<%= typeof type !== 'undefined' ? type : 'text' %>"
+    <% if (typeof value !== 'undefined' && value !== null) { %>value="<%= value %>"<% } %>
+    <% if (typeof autocomplete !== 'undefined') { %>autocomplete="<%= autocomplete %>"<% } %>
+    <% if (typeof required !== 'undefined' && required) { %>required<% } %>
+    <% if (describedBy) { %>aria-describedby="<%= describedBy %>"<% } %>
+    <% if (error) { %>aria-invalid="true"<% } %>
+    <%- typeof attrs !== 'undefined' ? attrs : '' %>
+  >
+  <% if (hint) { %><p class="hint" id="<%= fieldId %>-hint"><%= hint %></p><% } %>
+  <% if (error) { %><p class="field-error" id="<%= fieldId %>-error"><%= error %></p><% } %>
+</div>

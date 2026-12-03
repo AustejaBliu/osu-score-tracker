@@ -1,0 +1,42 @@
+<%- include('../partials/header') %>
+
+<section class="form-page">
+  <h1>Registracija</h1>
+  <p class="muted">Laukai, pažymėti <span class="req">*</span>, yra privalomi.</p>
+
+  <%- include('../partials/errorSummary', { errors }) %>
+
+  <form action="/registracija" method="post" class="form-card">
+    <input type="hidden" name="_csrf" value="<%= csrfToken() %>">
+
+    <%- include('../partials/field', {
+      name: 'username', label: 'Naudotojo vardas', value: values.username, error: errors.username,
+      autocomplete: 'username', required: true,
+      hint: '3–20 simbolių: raidės (be lietuviškų), skaičiai, _ ir -.',
+      attrs: 'minlength="3" maxlength="20" pattern="[A-Za-z0-9_\\-]{3,20}"',
+    }) %>
+
+    <%- include('../partials/field', {
+      name: 'email', label: 'El. paštas', type: 'email', value: values.email, error: errors.email,
+      autocomplete: 'email', required: true, hint: null, attrs: 'maxlength="254"',
+    }) %>
+
+    <%- include('../partials/field', {
+      name: 'password', label: 'Slaptažodis', type: 'password', value: null, error: errors.password,
+      autocomplete: 'new-password', required: true,
+      hint: `Bent ${passwordMin} simboliai, bent viena raidė ir vienas skaičius.`,
+      attrs: `minlength="${passwordMin}"`,
+    }) %>
+
+    <%- include('../partials/field', {
+      name: 'password_confirm', label: 'Pakartokite slaptažodį', type: 'password', value: null,
+      error: errors.password_confirm, autocomplete: 'new-password', required: true, hint: null,
+    }) %>
+
+    <button type="submit" class="btn">Registruotis</button>
+  </form>
+
+  <p>Jau turite paskyrą? <a href="/prisijungti">Prisijunkite</a>.</p>
+</section>
+
+<%- include('../partials/footer') %>

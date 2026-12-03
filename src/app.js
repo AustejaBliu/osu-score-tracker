@@ -4,6 +4,9 @@ const express = require('express');
 const session = require('express-session');
 const helmet = require('helmet');
 const config = require('./config');
+const { loadUser } = require('./middleware/auth');
+const { csrfProtection, exposeToken } = require('./middleware/csrf');
+const flash = require('./middleware/flash');
 
 const app = express();
 
@@ -38,12 +41,18 @@ app.use(session({
 app.use((req, res, next) => {
   res.locals.site = config.site;
   res.locals.currentPath = req.path;
-  res.locals.currentUser = null; // bus nustatyta įgyvendinus prisijungimą
-  res.locals.theme = 'light';    // bus skaitoma iš slapuko
+  res.locals.theme = 'light'; // bus skaitoma iš slapuko
   next();
 });
 
+app.use(loadUser);     // req.user ir currentUser šablonuose
+app.use(flash);        // vienkartiniai pranešimai
+app.use(exposeToken);  // csrfToken() šablonuose
+app.use(csrfProtection); // visi POST/PUT/DELETE turi turėti galiojantį CSRF žetoną
+
 app.use('/', require('./routes/pages'));
+app.use('/', require('./routes/auth'));
+app.use('/', require('./routes/account'));
 
 // 404 – maršrutas nerastas
 app.use((req, res) => {
@@ -56,6 +65,14 @@ app.use((req, res) => {
 
 // 500 – netikėta klaida. Naudotojui nerodome techninių detalių, tik registruojame serveryje.
 app.use((err, req, res, next) => {
+  // Neteisingas arba pasibaigęs CSRF žetonas (pvz., forma atidaryta seniai)
+  if (err.code === 'EBADCSRFTOKEN') {
+    return res.status(403).render('pages/error', {
+      title: 'Forma nebegalioja',
+      status: 403,
+      message: 'Saugumo žetonas nebegalioja. Grįžkite atgal, atnaujinkite puslapį ir bandykite dar kartą.',
+    });
+  }
   console.error(`[${new Date().toISOString()}] ${req.method} ${req.originalUrl}`, err);
   if (res.headersSent) return next(err);
   res.status(500).render('pages/error', {

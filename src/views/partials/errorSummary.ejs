@@ -1,0 +1,12 @@
+<%# Klaidų santrauka formos viršuje su nuorodomis į klaidingus laukus. %>
+<% const errorEntries = Object.entries(errors || {}); %>
+<% if (errorEntries.length > 0) { %>
+  <div class="alert alert-error" role="alert" tabindex="-1" id="error-summary">
+    <p><strong>Pataisykite šias klaidas:</strong></p>
+    <ul>
+      <% for (const [field, message] of errorEntries) { %>
+        <li><a href="#f-<%= field %>"><%= message %></a></li>
+      <% } %>
+    </ul>
+  </div>
+<% } %>

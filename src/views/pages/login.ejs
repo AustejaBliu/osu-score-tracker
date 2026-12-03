@@ -1,0 +1,30 @@
+<%- include('../partials/header') %>
+
+<section class="form-page">
+  <h1>Prisijungimas</h1>
+
+  <% if (formError) { %>
+    <div class="alert alert-error" role="alert"><%= formError %></div>
+  <% } %>
+  <%- include('../partials/errorSummary', { errors }) %>
+
+  <form action="/prisijungti" method="post" class="form-card">
+    <input type="hidden" name="_csrf" value="<%= csrfToken() %>">
+
+    <%- include('../partials/field', {
+      name: 'login', label: 'Naudotojo vardas arba el. paštas', value: values.login, error: errors.login,
+      autocomplete: 'username', required: true, hint: null,
+    }) %>
+
+    <%- include('../partials/field', {
+      name: 'password', label: 'Slaptažodis', type: 'password', value: null, error: errors.password,
+      autocomplete: 'current-password', required: true, hint: null,
+    }) %>
+
+    <button type="submit" class="btn">Prisijungti</button>
+  </form>
+
+  <p>Neturite paskyros? <a href="/registracija">Užsiregistruokite</a>.</p>
+</section>
+
+<%- include('../partials/footer') %>

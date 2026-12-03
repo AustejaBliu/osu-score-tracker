@@ -7,7 +7,11 @@
     ir kiek liko iki tavo tikslo.
   </p>
   <p class="hero-actions">
-    <a class="btn" href="/registracija">Susikurti paskyrą</a>
+    <% if (currentUser) { %>
+      <a class="btn" href="/profilis">Mano profilis</a>
+    <% } else { %>
+      <a class="btn" href="/registracija">Susikurti paskyrą</a>
+    <% } %>
     <a class="btn btn-ghost" href="/beatmaps">Naršyti beatmap'us</a>
   </p>
 </section>
