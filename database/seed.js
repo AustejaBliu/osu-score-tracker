@@ -49,9 +49,16 @@ const BEATMAPSETS = [
     ],
   },
   {
-    osu_set_id: 41823, artist: 'The Quick Brown Fox', title: 'The Big Black', mapper: 'Blue Dragon',
-    bpm: 360.3, length_sec: 139, status: 'approved',
-    beatmaps: [[131891, "WHO'S AFRAID OF THE BIG BLACK", 6.93, 1337, 410, 334, 2]],
+    osu_set_id: 206750, artist: 'Hige Driver join. SELEN', title: 'Dadadadadadadadadada', mapper: 'spboxer3',
+    bpm: 156, length_sec: 102, status: 'ranked',
+    beatmaps: [
+      [487592, 'BASIC', 1.66, 245, 23, 88, 0],
+      [492077, 'MEDIUM', 2.14, 296, 57, 107, 0],
+      [490679, 'HARD', 3.29, 508, 134, 161, 0],
+      [517432, 'INSANE', 4.83, 722, 256, 206, 0],
+      [539909, 'EXTREME', 5.84, 845, 349, 220, 0],
+      [487384, 'SPECIAL', 6.54, 869, 318, 238, 0],
+    ],
   },
   {
     osu_set_id: 39804, artist: 'xi', title: 'FREEDOM DiVE', mapper: 'Nakagawa-Kanon',
@@ -83,7 +90,7 @@ const SCORES = [
   ['aim_enjoyer', 1228359, 11, 0, 0, null, '2026-09-30'],
   ['aim_enjoyer', 719594, 34, 1, 0, null, '2026-10-14'],
   ['aim_enjoyer', 2381623, 14, 0, 0, null, '2026-10-22'],
-  ['aim_enjoyer', 131891, 52, 3, 6, 412, '2026-11-01'],
+  ['aim_enjoyer', 487384, 30, 1, 2, 512, '2026-11-01'],
   ['aim_enjoyer', 126645, 61, 2, 2, 1104, '2026-11-11'],
   ['aim_enjoyer', 658127, 88, 5, 9, 896, '2026-11-19'],
   ['aim_enjoyer', 129891, 104, 7, 14, 731, '2026-11-26'],

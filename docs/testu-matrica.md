@@ -42,7 +42,7 @@ Integraciniai testai paleidžia tikrą serverį su laikina duomenų baze (pradin
 | T23 | Teigiamas | Rezultatų paieška per 3 lenteles | daina „clover“ + min. tikslumas 95 % + min. 3★ | Rezultatų tiek, kiek rodo SQL patikra | 1 eilutė, sutampa su SQL | ✅ |
 | T24 | Teigiamas | Asinchroninė paieška (JSON) | /api/beatmaps/search?q=freedom | JSON su 2 sudėtingumais | Another, FOUR DIMENSIONS | ✅ |
 | T25 | Teigiamas | Vidutinis tikslumas | demo_player /mano-rezultatai | Sutampa su AVG iš DB | Rodoma 96.55 %, SQL AVG = 96.55 % | ✅ |
-| T26 | Teigiamas | Progresas link tikslo | aim_enjoyer, tikslas 97.5 % | vidurkis ÷ tikslas × 100 | 99.4 % (96.87 ÷ 97.5) | ✅ |
+| T26 | Teigiamas | Progresas link tikslo | aim_enjoyer, tikslas 97.5 % | vidurkis ÷ tikslas × 100 | 99.6 % (97.08 ÷ 97.5) | ✅ |
 | T27 | Teigiamas | Spausdinama ataskaita | GET /profilis/ataskaita | 200, visos skiltys | 200; Bendra statistika, Progresas, Geriausi rezultatai | ✅ |
 | T28 | Teigiamas | Temos slapukas | POST /tema theme=dark | Slapukas 1 metams, tamsi tema | theme=dark (365 d.); `data-theme="dark"` | ✅ |
 | T29 | Teigiamas | Administratorius prideda dainą ir sudėtingumą | osu ID 777777, trukmė 2:30; Insane 400 obj / 600 combo | 302, randama viešoje paieškoje | 302, 302; paieška randa 1 dainą | ✅ |
