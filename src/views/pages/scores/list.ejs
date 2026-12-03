@@ -1,0 +1,108 @@
+<%- include('../../partials/header') %>
+
+<div class="page-head">
+  <h1>Mano rezultatai</h1>
+  <a class="btn" href="/rezultatai/naujas">+ Naujas rezultatas</a>
+</div>
+
+<form action="/mano-rezultatai" method="get" class="filter-bar" role="search" aria-label="Rezultatų paieška">
+  <div class="field">
+    <label for="f-q">Daina, atlikėjas ar sudėtingumas</label>
+    <input id="f-q" name="q" type="search" value="<%= values.q %>" maxlength="100">
+  </div>
+  <div class="field field-narrow">
+    <label for="f-grade">Rangas</label>
+    <select id="f-grade" name="grade">
+      <option value="">Visi</option>
+      <% for (const g of grades) { %>
+        <option value="<%= g %>" <%= values.grade === g ? 'selected' : '' %>><%= g %></option>
+      <% } %>
+    </select>
+  </div>
+  <div class="field field-narrow<%= errors.min_accuracy ? ' has-error' : '' %>">
+    <label for="f-min_accuracy">Min. tikslumas %</label>
+    <input id="f-min_accuracy" name="min_accuracy" type="number" min="0" max="100" step="0.01" value="<%= values.min_accuracy %>"
+      <% if (errors.min_accuracy) { %>aria-invalid="true" aria-describedby="f-min_accuracy-error"<% } %>>
+  </div>
+  <div class="field field-narrow<%= errors.min_stars ? ' has-error' : '' %>">
+    <label for="f-min_stars">Min. ★</label>
+    <input id="f-min_stars" name="min_stars" type="number" min="0" max="20" step="0.1" value="<%= values.min_stars %>"
+      <% if (errors.min_stars) { %>aria-invalid="true" aria-describedby="f-min_stars-error"<% } %>>
+  </div>
+  <div class="filter-actions">
+    <button type="submit" class="btn">Filtruoti</button>
+    <% if (filtered) { %><a href="/mano-rezultatai">Išvalyti</a><% } %>
+  </div>
+</form>
+<% for (const [key, msg] of Object.entries(errors)) { %>
+  <p class="field-error" id="f-<%= key %>-error"><%= msg %></p>
+<% } %>
+
+<section aria-labelledby="summary-heading">
+  <h2 id="summary-heading" class="visually-hidden">Suvestinė</h2>
+  <ul class="stat-grid stat-grid-small">
+    <li class="stat"><span class="stat-value"><%= summary.count %></span><span class="stat-label">rezultatų<%= filtered ? ' (pagal filtrą)' : '' %></span></li>
+    <li class="stat">
+      <span class="stat-value"><%= summary.avg_accuracy != null ? fmt.accuracy(summary.avg_accuracy) : '–' %></span>
+      <span class="stat-label">vidutinis tikslumas</span>
+    </li>
+    <li class="stat">
+      <span class="stat-value"><%= summary.count ? Math.round(summary.s_count / summary.count * 100) + ' %' : '–' %></span>
+      <span class="stat-label">S ir SS rangų dalis</span>
+    </li>
+    <li class="stat">
+      <span class="stat-value"><%= summary.hardest_stars != null ? '★ ' + fmt.stars(summary.hardest_stars) : '–' %></span>
+      <span class="stat-label">sunkiausias žaistas</span>
+    </li>
+  </ul>
+</section>
+
+<% if (list.length === 0) { %>
+  <p class="empty-state">
+    <% if (filtered) { %>
+      Pagal filtrus rezultatų nėra. <a href="/mano-rezultatai">Rodyti visus</a>.
+    <% } else { %>
+      Dar neturi įrašytų rezultatų. <a href="/rezultatai/naujas">Įrašyk pirmą!</a>
+    <% } %>
+  </p>
+<% } else { %>
+  <div class="table-wrap">
+    <table>
+      <caption class="visually-hidden">Mano rezultatai, naujausi viršuje</caption>
+      <thead>
+        <tr>
+          <th scope="col">Beatmap'as</th>
+          <th scope="col">★</th>
+          <th scope="col">Taškai</th>
+          <th scope="col">Tikslumas</th>
+          <th scope="col">Combo</th>
+          <th scope="col">Rangas</th>
+          <th scope="col">Data</th>
+          <th scope="col"><span class="visually-hidden">Veiksmai</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% for (const s of list) { %>
+          <tr>
+            <td>
+              <a href="/rezultatai/<%= s.id %>"><%= s.artist %> – <%= s.title %></a>
+              <span class="muted">[<%= s.difficulty_name %>]</span>
+            </td>
+            <td><%= fmt.stars(s.star_rating) %></td>
+            <td><%= fmt.number(s.score) %></td>
+            <td><%= fmt.accuracy(s.accuracy) %></td>
+            <td><%= fmt.number(s.combo) %>/<%= fmt.number(s.beatmap_max_combo) %>x</td>
+            <td><%- include('../../partials/grade', { grade: s.grade }) %></td>
+            <td><time datetime="<%= s.played_at %>"><%= s.played_at %></time></td>
+            <td class="row-actions">
+              <a href="/rezultatai/<%= s.id %>/redaguoti">Redaguoti<span class="visually-hidden"> – <%= s.title %>, <%= s.played_at %></span></a>
+              <a href="/rezultatai/<%= s.id %>/trinti" class="danger-link">Trinti<span class="visually-hidden"> – <%= s.title %>, <%= s.played_at %></span></a>
+            </td>
+          </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+<% } %>
+
+<%- include('../../partials/footer') %>

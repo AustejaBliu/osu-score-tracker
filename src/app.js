@@ -13,6 +13,7 @@ const app = express();
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 app.disable('x-powered-by');
+app.locals.fmt = require('./services/format'); // fmt.number(), fmt.length() ir kt. šablonuose
 
 // Saugumo antraštės (CSP, X-Frame-Options ir kt.).
 // upgrade-insecure-requests išjungiamas lokaliai, nes localhost veikia per HTTP.
@@ -53,6 +54,8 @@ app.use(csrfProtection); // visi POST/PUT/DELETE turi turėti galiojantį CSRF �
 app.use('/', require('./routes/pages'));
 app.use('/', require('./routes/auth'));
 app.use('/', require('./routes/account'));
+app.use('/', require('./routes/beatmaps'));
+app.use('/', require('./routes/scores'));
 
 // 404 – maršrutas nerastas
 app.use((req, res) => {

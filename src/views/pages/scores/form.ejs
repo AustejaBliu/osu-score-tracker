@@ -1,0 +1,117 @@
+<%- include('../../partials/header') %>
+
+<%
+  const action = mode === 'create' ? '/rezultatai' : `/rezultatai/${score.id}`;
+  // Sugrupuojame beatmap'us pagal dainą <optgroup> elementams
+  const groups = new Map();
+  for (const b of beatmapOptions) {
+    const key = `${b.artist} – ${b.title}`;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(b);
+  }
+  const num = (name, label, extra = {}) => ({
+    name, label, type: 'text', value: values[name], error: errors[name], required: true,
+    hint: extra.hint ?? null, autocomplete: 'off',
+    attrs: `inputmode="numeric" pattern="[0-9 ]*" ${extra.attrs ?? ''}`,
+  });
+%>
+
+<section class="form-page form-page-wide">
+  <h1><%= title %></h1>
+  <p class="muted">
+    Įvesk paspaudimų skaičius iš osu! rezultatų ekrano. Tikslumą ir rangą sistema apskaičiuos pati.
+    Laukai, pažymėti <span class="req">*</span>, yra privalomi.
+  </p>
+
+  <%- include('../../partials/errorSummary', { errors }) %>
+
+  <form action="<%= action %>" method="post" enctype="multipart/form-data" class="form-card" id="score-form">
+    <%# CSRF laukas pirmas: jis turi būti perskaitytas prieš failą %>
+    <input type="hidden" name="_csrf" value="<%= csrfToken() %>">
+
+    <fieldset>
+      <legend>Beatmap'as</legend>
+
+      <div class="field js-only" hidden>
+        <label for="beatmap-search">Paieška</label>
+        <input id="beatmap-search" type="search" autocomplete="off" aria-describedby="beatmap-search-hint beatmap-search-status">
+        <p class="hint" id="beatmap-search-hint">Įvesk bent 2 raides – sąrašas apačioje susiaurės.</p>
+        <p class="hint" id="beatmap-search-status" aria-live="polite"></p>
+      </div>
+
+      <div class="field<%= errors.beatmap_id ? ' has-error' : '' %>">
+        <label for="f-beatmap_id">Daina ir sudėtingumas <span aria-hidden="true" class="req">*</span></label>
+        <select id="f-beatmap_id" name="beatmap_id" required
+          aria-describedby="beatmap-info<%= errors.beatmap_id ? ' f-beatmap_id-error' : '' %>"
+          <% if (errors.beatmap_id) { %>aria-invalid="true"<% } %>>
+          <option value="">– Pasirinkite –</option>
+          <% for (const [song, list] of groups) { %>
+            <optgroup label="<%= song %>">
+              <% for (const b of list) { %>
+                <option value="<%= b.id %>" data-objects="<%= b.object_count %>" data-max-combo="<%= b.max_combo %>"
+                  <%= String(b.id) === values.beatmap_id ? 'selected' : '' %>>
+                  <%= b.difficulty_name %> (★<%= fmt.stars(b.star_rating) %>)
+                </option>
+              <% } %>
+            </optgroup>
+          <% } %>
+        </select>
+        <p class="hint" id="beatmap-info" aria-live="polite"></p>
+        <% if (errors.beatmap_id) { %><p class="field-error" id="f-beatmap_id-error"><%= errors.beatmap_id %></p><% } %>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Rezultatas</legend>
+      <%- include('../../partials/field', num('score', 'Taškai', { hint: 'Pvz.: 1 234 567' })) %>
+
+      <div class="hits-grid">
+        <%- include('../../partials/field', num('n300', '300')) %>
+        <%- include('../../partials/field', num('n100', '100')) %>
+        <%- include('../../partials/field', num('n50', '50')) %>
+        <%- include('../../partials/field', num('nmiss', 'Miss')) %>
+      </div>
+      <p class="hint js-only" hidden>
+        <button type="button" class="btn btn-small btn-ghost" id="fill-300">Apskaičiuoti 300 automatiškai</button>
+      </p>
+
+      <%- include('../../partials/field', num('combo', 'Didžiausias combo', { hint: 'Skaičius be „x“.' })) %>
+
+      <div class="preview js-only" hidden aria-live="polite" id="score-preview"></div>
+
+      <%- include('../../partials/field', {
+        name: 'played_at', label: 'Žaidimo data', type: 'date', value: values.played_at, error: errors.played_at,
+        required: true, hint: null, attrs: `min="${minDate}" max="${today}"`,
+      }) %>
+    </fieldset>
+
+    <fieldset>
+      <legend>Ekrano nuotrauka (nebūtina)</legend>
+      <% if (mode === 'edit' && score.screenshot_path) { %>
+        <figure class="screenshot-thumb">
+          <img src="/rezultatai/<%= score.id %>/nuotrauka" alt="Dabartinė rezultato ekrano nuotrauka" loading="lazy">
+        </figure>
+        <div class="field field-check">
+          <input type="checkbox" id="f-remove_screenshot" name="remove_screenshot" value="1">
+          <label for="f-remove_screenshot">Pašalinti dabartinę nuotrauką</label>
+        </div>
+      <% } %>
+      <div class="field<%= errors.screenshot ? ' has-error' : '' %>">
+        <label for="f-screenshot"><%= mode === 'edit' && score.screenshot_path ? 'Pakeisti nuotrauką' : 'Įkelti nuotrauką' %></label>
+        <input id="f-screenshot" name="screenshot" type="file" accept="image/png,image/jpeg"
+          aria-describedby="f-screenshot-hint<%= errors.screenshot ? ' f-screenshot-error' : '' %>"
+          <% if (errors.screenshot) { %>aria-invalid="true"<% } %>>
+        <p class="hint" id="f-screenshot-hint">PNG arba JPG, iki <%= maxMb %> MB. Jei forma grąžinama su klaidomis, failą reikia pasirinkti iš naujo.</p>
+        <% if (errors.screenshot) { %><p class="field-error" id="f-screenshot-error"><%= errors.screenshot %></p><% } %>
+      </div>
+    </fieldset>
+
+    <div class="form-actions">
+      <button type="submit" class="btn"><%= mode === 'create' ? 'Išsaugoti rezultatą' : 'Išsaugoti pakeitimus' %></button>
+      <a href="<%= mode === 'create' ? '/mano-rezultatai' : `/rezultatai/${score.id}` %>">Atšaukti</a>
+    </div>
+  </form>
+</section>
+
+<script src="/js/score-form.js" defer></script>
+<%- include('../../partials/footer') %>

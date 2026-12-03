@@ -1,0 +1,78 @@
+<%- include('../../partials/header') %>
+
+<nav aria-label="Kelias" class="breadcrumbs">
+  <a href="/beatmaps/<%= score.set_id %>"><%= score.artist %> – <%= score.title %></a>
+  <span aria-hidden="true">›</span> <span>Rezultatas</span>
+</nav>
+
+<div class="page-head">
+  <h1>
+    <%- include('../../partials/grade', { grade: score.grade }) %>
+    <%= score.title %> <span class="muted">[<%= score.difficulty_name %>]</span>
+  </h1>
+  <% if (canEdit || canDelete) { %>
+    <p class="head-actions">
+      <% if (canEdit) { %><a class="btn btn-ghost" href="/rezultatai/<%= score.id %>/redaguoti">Redaguoti</a><% } %>
+      <% if (canDelete) { %><a class="btn btn-danger" href="/rezultatai/<%= score.id %>/trinti">Ištrinti</a><% } %>
+    </p>
+  <% } %>
+</div>
+
+<div class="detail-layout">
+  <dl class="details">
+    <dt>Žaidėjas</dt><dd><%= score.username %></dd>
+    <dt>Atlikėjas</dt><dd><%= score.artist %></dd>
+    <dt>Sudėtingumas</dt><dd><%= score.difficulty_name %> (★ <%= fmt.stars(score.star_rating) %>)</dd>
+    <dt>Taškai</dt><dd><%= fmt.number(score.score) %></dd>
+    <dt>Combo</dt><dd><%= fmt.number(score.combo) %>x / <%= fmt.number(score.beatmap_max_combo) %>x</dd>
+    <dt>Paspaudimai</dt>
+    <dd>
+      <span class="hit hit-300">300: <%= score.n300 %></span>
+      <span class="hit hit-100">100: <%= score.n100 %></span>
+      <span class="hit hit-50">50: <%= score.n50 %></span>
+      <span class="hit hit-miss">Miss: <%= score.nmiss %></span>
+    </dd>
+    <dt>Tikslumas</dt><dd><strong><%= fmt.accuracy(score.accuracy) %></strong></dd>
+    <dt>Žaista</dt><dd><time datetime="<%= score.played_at %>"><%= score.played_at %></time></dd>
+  </dl>
+
+  <% if (score.screenshot_path) { %>
+    <figure class="screenshot">
+      <a href="/rezultatai/<%= score.id %>/nuotrauka">
+        <img src="/rezultatai/<%= score.id %>/nuotrauka" alt="Rezultato ekrano nuotrauka: <%= score.title %> [<%= score.difficulty_name %>]">
+      </a>
+      <figcaption class="muted">Paspaudus atsidaro visu dydžiu</figcaption>
+    </figure>
+  <% } %>
+</div>
+
+<%
+  const total = score.n300 + score.n100 + score.n50 + score.nmiss;
+  const points = 300 * score.n300 + 100 * score.n100 + 50 * score.n50;
+  const pct = (n) => (n / total * 100).toFixed(1);
+%>
+<section class="explain" aria-labelledby="calc-heading">
+  <h2 id="calc-heading">Kaip apskaičiuota</h2>
+  <p><strong>Tikslumas</strong> = (300·n300 + 100·n100 + 50·n50) / (300 · visi objektai)</p>
+  <p class="formula">
+    (300·<%= score.n300 %> + 100·<%= score.n100 %> + 50·<%= score.n50 %>) / (300 · <%= total %>)
+    = <%= fmt.number(points) %> / <%= fmt.number(300 * total) %> = <strong><%= fmt.accuracy(score.accuracy) %></strong>
+  </p>
+  <p>
+    <strong>Rangas</strong> priklauso nuo 300-ų dalies (<%= pct(score.n300) %> %), 50-ų dalies (<%= pct(score.n50) %> %)
+    ir to, ar buvo miss'ų (<%= score.nmiss %>). Pagal osu! taisykles tai yra rangas <strong><%= score.grade %></strong>.
+  </p>
+  <details>
+    <summary>osu!standard rangų taisyklės</summary>
+    <ul>
+      <li><strong>SS</strong> – visi 300.</li>
+      <li><strong>S</strong> – daugiau nei 90 % 300-ų, ne daugiau 1 % 50-ų ir nė vieno miss.</li>
+      <li><strong>A</strong> – daugiau nei 80 % 300-ų be miss, arba daugiau nei 90 % 300-ų.</li>
+      <li><strong>B</strong> – daugiau nei 70 % 300-ų be miss, arba daugiau nei 80 % 300-ų.</li>
+      <li><strong>C</strong> – daugiau nei 60 % 300-ų.</li>
+      <li><strong>D</strong> – visi kiti atvejai.</li>
+    </ul>
+  </details>
+</section>
+
+<%- include('../../partials/footer') %>

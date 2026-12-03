@@ -1,0 +1,72 @@
+<%- include('../../partials/header') %>
+
+<h1>Beatmap'ai</h1>
+<p class="muted">Tik tikri, osu! patvirtinti beatmap'ai. Pasirinkite dainą, kad pamatytumėte jos lyderių lentelę.</p>
+
+<form action="/beatmaps" method="get" class="filter-bar" role="search" aria-label="Beatmap'ų paieška">
+  <div class="field">
+    <label for="f-q">Pavadinimas, atlikėjas ar maperis</label>
+    <input id="f-q" name="q" type="search" value="<%= values.q %>" maxlength="100">
+  </div>
+  <div class="field field-narrow<%= errors.min_stars ? ' has-error' : '' %>">
+    <label for="f-min_stars">Min. ★</label>
+    <input id="f-min_stars" name="min_stars" type="number" min="0" max="20" step="0.1" value="<%= values.min_stars %>"
+      <% if (errors.min_stars) { %>aria-invalid="true" aria-describedby="f-min_stars-error"<% } %>>
+  </div>
+  <div class="field field-narrow<%= errors.max_stars ? ' has-error' : '' %>">
+    <label for="f-max_stars">Maks. ★</label>
+    <input id="f-max_stars" name="max_stars" type="number" min="0" max="20" step="0.1" value="<%= values.max_stars %>"
+      <% if (errors.max_stars) { %>aria-invalid="true" aria-describedby="f-max_stars-error"<% } %>>
+  </div>
+  <div class="field field-narrow">
+    <label for="f-status">Statusas</label>
+    <select id="f-status" name="status">
+      <option value="">Visi</option>
+      <% for (const s of statuses) { %>
+        <option value="<%= s %>" <%= values.status === s ? 'selected' : '' %>><%= fmt.status(s) %></option>
+      <% } %>
+    </select>
+  </div>
+  <div class="filter-actions">
+    <button type="submit" class="btn">Ieškoti</button>
+    <% if (filtered) { %><a href="/beatmaps">Išvalyti</a><% } %>
+  </div>
+</form>
+<% for (const [key, msg] of Object.entries(errors)) { %>
+  <p class="field-error" id="f-<%= key %>-error"><%= msg %></p>
+<% } %>
+
+<p class="result-count" role="status">
+  Rasta dainų: <strong><%= sets.length %></strong>
+</p>
+
+<% if (sets.length === 0) { %>
+  <p class="empty-state">
+    Pagal pasirinktus filtrus nieko nerasta. <a href="/beatmaps">Rodyti visus beatmap'us</a>.
+  </p>
+<% } else { %>
+  <ul class="card-grid">
+    <% for (const set of sets) { %>
+      <li class="card">
+        <h2 class="card-title"><a href="/beatmaps/<%= set.id %>"><%= set.title %></a></h2>
+        <p class="card-sub"><%= set.artist %> · <span class="muted">mapė <%= set.mapper %></span></p>
+        <p class="card-meta">
+          <span class="status-badge status-<%= set.status %>"><%= fmt.status(set.status) %></span>
+          <span><%= set.bpm %> BPM</span>
+          <span><%= fmt.length(set.length_sec) %></span>
+        </p>
+        <ul class="diff-list" aria-label="Sudėtingumai">
+          <% for (const b of set.beatmaps) { %>
+            <li>
+              <a href="/beatmaps/<%= set.id %>?diff=<%= b.id %>">
+                <span class="star">★ <%= fmt.stars(b.star_rating) %></span><span class="diff-name"><%= b.difficulty_name %></span>
+              </a>
+            </li>
+          <% } %>
+        </ul>
+      </li>
+    <% } %>
+  </ul>
+<% } %>
+
+<%- include('../../partials/footer') %>

@@ -17,7 +17,7 @@
           { href: '/', label: 'Pradžia' },
           { href: '/beatmaps', label: 'Beatmap\'ai' },
         ];
-        if (currentUser) nav.push({ href: '/profilis', label: 'Mano profilis' });
+        if (currentUser) nav.push({ href: '/mano-rezultatai', label: 'Mano rezultatai' }, { href: '/profilis', label: 'Profilis' });
         if (currentUser && currentUser.role === 'admin') nav.push({ href: '/admin', label: 'Administravimas' });
         nav.push({ href: '/apie', label: 'Apie' });
         const isActive = (href) => href === '/' ? currentPath === '/' : currentPath.startsWith(href);
