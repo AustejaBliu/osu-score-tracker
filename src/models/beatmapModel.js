@@ -90,3 +90,58 @@ module.exports = {
   searchForPicker: (q) => pickerSearchStmt.all({ q: likePattern(q) }),
   listForSelect: () => allForSelectStmt.all(),
 };
+
+// ===== Administravimas =====
+
+const adminListStmt = db.prepare(`
+  SELECT bs.*, u.username AS created_by_name,
+         COUNT(DISTINCT b.id) AS diff_count,
+         COUNT(s.id)          AS score_count
+  FROM beatmapsets bs
+  LEFT JOIN users u    ON u.id = bs.created_by
+  LEFT JOIN beatmaps b ON b.set_id = bs.id
+  LEFT JOIN scores s   ON s.beatmap_id = b.id
+  GROUP BY bs.id
+  ORDER BY bs.artist COLLATE NOCASE, bs.title COLLATE NOCASE`);
+
+const setScoreCountStmt = db.prepare(`
+  SELECT COUNT(*) AS count FROM scores s JOIN beatmaps b ON b.id = s.beatmap_id WHERE b.set_id = ?`);
+const beatmapScoreCountStmt = db.prepare('SELECT COUNT(*) AS count FROM scores WHERE beatmap_id = ?');
+
+const osuSetIdTakenStmt = db.prepare('SELECT 1 FROM beatmapsets WHERE osu_set_id = ? AND id <> ?');
+const osuBeatmapIdTakenStmt = db.prepare('SELECT 1 FROM beatmaps WHERE osu_beatmap_id = ? AND id <> ?');
+const diffNameTakenStmt = db.prepare(
+  'SELECT 1 FROM beatmaps WHERE set_id = ? AND difficulty_name = ? COLLATE NOCASE AND id <> ?');
+
+const insertSetStmt = db.prepare(`
+  INSERT INTO beatmapsets (osu_set_id, title, artist, mapper, bpm, length_sec, status, created_by)
+  VALUES ($osu_set_id, $title, $artist, $mapper, $bpm, $length_sec, $status, $created_by)`);
+const updateSetStmt = db.prepare(`
+  UPDATE beatmapsets SET osu_set_id = $osu_set_id, title = $title, artist = $artist, mapper = $mapper,
+         bpm = $bpm, length_sec = $length_sec, status = $status
+  WHERE id = $id`);
+const deleteSetStmt = db.prepare('DELETE FROM beatmapsets WHERE id = ?');
+
+const insertBeatmapStmt = db.prepare(`
+  INSERT INTO beatmaps (set_id, osu_beatmap_id, difficulty_name, star_rating, max_combo, object_count)
+  VALUES ($set_id, $osu_beatmap_id, $difficulty_name, $star_rating, $max_combo, $object_count)`);
+const updateBeatmapStmt = db.prepare(`
+  UPDATE beatmaps SET osu_beatmap_id = $osu_beatmap_id, difficulty_name = $difficulty_name,
+         star_rating = $star_rating, max_combo = $max_combo, object_count = $object_count
+  WHERE id = $id`);
+const deleteBeatmapStmt = db.prepare('DELETE FROM beatmaps WHERE id = ?');
+
+Object.assign(module.exports, {
+  adminList: () => adminListStmt.all(),
+  setScoreCount: (setId) => setScoreCountStmt.get(setId).count,
+  beatmapScoreCount: (id) => beatmapScoreCountStmt.get(id).count,
+  osuSetIdTaken: (osuId, exceptId = 0) => Boolean(osuSetIdTakenStmt.get(osuId, exceptId)),
+  osuBeatmapIdTaken: (osuId, exceptId = 0) => Boolean(osuBeatmapIdTakenStmt.get(osuId, exceptId)),
+  diffNameTaken: (setId, name, exceptId = 0) => Boolean(diffNameTakenStmt.get(setId, name, exceptId)),
+  createSet: (data) => Number(insertSetStmt.run(data).lastInsertRowid),
+  updateSet: (id, data) => updateSetStmt.run({ ...data, id }),
+  deleteSet: (id) => deleteSetStmt.run(id), // sudėtingumai ištrinami kartu (CASCADE)
+  createBeatmap: (data) => Number(insertBeatmapStmt.run(data).lastInsertRowid),
+  updateBeatmap: (id, data) => updateBeatmapStmt.run({ ...data, id }),
+  deleteBeatmap: (id) => deleteBeatmapStmt.run(id),
+});

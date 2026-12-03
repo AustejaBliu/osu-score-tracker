@@ -69,3 +69,56 @@ module.exports = {
   update: (id, data) => updateStmt.run({ ...data, id }),
   remove: (id) => deleteStmt.run(id),
 };
+
+// ===== Profilio ir ataskaitos statistika (viskas skaičiuojama SQL užklausomis) =====
+
+const gradeDistributionStmt = db.prepare(`
+  SELECT grade, COUNT(*) AS count FROM scores WHERE user_id = ? GROUP BY grade`);
+
+// Paskutinių N rezultatų vidutinis tikslumas – rodo dabartinę formą
+const recentAccuracyStmt = db.prepare(`
+  SELECT ROUND(AVG(accuracy), 2) AS avg_accuracy, COUNT(*) AS count FROM (
+    SELECT accuracy FROM scores WHERE user_id = ? ORDER BY played_at DESC, id DESC LIMIT ?
+  )`);
+
+const countAtLeastStmt = db.prepare(`
+  SELECT COUNT(*) AS count FROM scores WHERE user_id = ? AND accuracy >= ?`);
+
+// Asmeninis rekordas: geriausias (daugiausia taškų) rezultatas kiekviename sudėtingume
+const personalBestsStmt = db.prepare(`
+  SELECT * FROM (
+    SELECT s.id, s.score, s.accuracy, s.grade, s.combo, s.played_at,
+           b.difficulty_name, b.star_rating, b.max_combo AS beatmap_max_combo,
+           bs.id AS set_id, bs.title, bs.artist,
+           ROW_NUMBER() OVER (PARTITION BY s.beatmap_id ORDER BY s.score DESC, s.accuracy DESC) AS rn,
+           COUNT(*) OVER (PARTITION BY s.beatmap_id) AS attempts
+    FROM scores s
+    JOIN beatmaps b     ON b.id = s.beatmap_id
+    JOIN beatmapsets bs ON bs.id = b.set_id
+    WHERE s.user_id = ?
+  ) WHERE rn = 1
+  ORDER BY star_rating DESC
+  LIMIT ?`);
+
+// Tikslumo vidurkis pagal mėnesius – progreso kreivė
+const monthlyStmt = db.prepare(`
+  SELECT strftime('%Y-%m', played_at) AS month,
+         COUNT(*) AS count,
+         ROUND(AVG(accuracy), 2) AS avg_accuracy,
+         ROUND(MAX(b.star_rating), 2) AS hardest_stars
+  FROM scores s JOIN beatmaps b ON b.id = s.beatmap_id
+  WHERE s.user_id = ?
+  GROUP BY month
+  ORDER BY month`);
+
+Object.assign(module.exports, {
+  gradeDistribution: (userId) => {
+    const counts = Object.fromEntries(['SS', 'S', 'A', 'B', 'C', 'D'].map((g) => [g, 0]));
+    for (const row of gradeDistributionStmt.all(userId)) counts[row.grade] = row.count;
+    return counts;
+  },
+  recentAccuracy: (userId, n = 10) => recentAccuracyStmt.get(userId, n),
+  countAtLeast: (userId, accuracy) => countAtLeastStmt.get(userId, accuracy).count,
+  personalBests: (userId, limit = 10) => personalBestsStmt.all(userId, limit),
+  monthly: (userId) => monthlyStmt.all(userId),
+});

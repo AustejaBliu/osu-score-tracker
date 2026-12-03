@@ -35,3 +35,11 @@ test('rangas: A, B, C, D ribos', () => {
   assert.equal(calculateGrade(hits(75, 24, 0, 1)), 'C');
   assert.equal(calculateGrade(hits(50, 50)), 'D');
 });
+
+// Progreso link tikslo skaičiavimas (be DB – importuojama tik grynoji funkcija)
+test('progresas: dalis nuo tikslo ir trūkstami procentiniai punktai', () => {
+  const { computeProgress } = require('../src/services/profileStats');
+  assert.deepEqual(computeProgress(95, 97.5), { percent: 97.4, gap: 2.5, reached: false });
+  assert.deepEqual(computeProgress(98, 97.5), { percent: 100, gap: 0, reached: true });
+  assert.equal(computeProgress(95, null), null);
+});

@@ -1,0 +1,127 @@
+<%# Bendra statistikos dalis profiliui ir spausdinamai ataskaitai. Parametras: stats %>
+<% const s = stats; %>
+
+<section aria-labelledby="overview-heading">
+  <h2 id="overview-heading">Bendra statistika</h2>
+  <ul class="stat-grid stat-grid-small">
+    <li class="stat"><span class="stat-value"><%= s.summary.count %></span><span class="stat-label">įrašytų rezultatų</span></li>
+    <li class="stat">
+      <span class="stat-value"><%= s.summary.avg_accuracy != null ? fmt.accuracy(s.summary.avg_accuracy) : '–' %></span>
+      <span class="stat-label">vidutinis tikslumas (visi)</span>
+    </li>
+    <li class="stat">
+      <span class="stat-value"><%= s.sShare != null ? s.sShare + ' %' : '–' %></span>
+      <span class="stat-label">S ir SS rangų dalis</span>
+    </li>
+    <li class="stat">
+      <span class="stat-value"><%= s.summary.hardest_stars != null ? '★ ' + fmt.stars(s.summary.hardest_stars) : '–' %></span>
+      <span class="stat-label">sunkiausias žaistas</span>
+    </li>
+  </ul>
+</section>
+
+<section aria-labelledby="progress-heading" class="explain">
+  <h2 id="progress-heading">Progresas link tikslo</h2>
+  <% if (s.target == null) { %>
+    <p>Tikslumo tikslas nenustatytas.<% if (!locals.printMode) { %> Nustatykite jį žemiau esančioje formoje.<% } %></p>
+  <% } else if (s.recent.count === 0) { %>
+    <p>Tikslas: <strong><%= s.target %> %</strong>. Įrašykite rezultatų, kad matytumėte progresą.</p>
+  <% } else { %>
+    <p>
+      Tikslas: <strong><%= s.target %> %</strong>.
+      Paskutinių <%= s.recent.count %> rezultatų vidutinis tikslumas: <strong><%= fmt.accuracy(s.recent.avg_accuracy) %></strong>.
+    </p>
+    <div class="progress-row">
+      <progress id="target-progress" max="100" value="<%= s.progress.percent %>"
+        aria-label="Progresas link tikslo"><%= s.progress.percent %> %</progress>
+      <span class="progress-value"><%= s.progress.percent %> %</span>
+    </div>
+    <p>
+      <% if (s.progress.reached) { %>
+        <strong class="ok-text">Tikslas pasiektas!</strong>
+      <% } else { %>
+        Iki tikslo trūksta <strong><%= s.progress.gap.toFixed(2) %> procentinio punkto</strong>.
+      <% } %>
+      Tikslą pasiekė arba viršijo <strong><%= s.atTargetCount %></strong> iš <%= s.summary.count %> rezultatų.
+    </p>
+    <p class="hint">
+      Skaičiavimas: progresas = paskutinių <%= s.recent.count %> rezultatų vidutinis tikslumas ÷ tikslas × 100
+      = <%= s.recent.avg_accuracy %> ÷ <%= s.target %> × 100 = <%= s.progress.percent %> % (daugiausia 100 %).
+    </p>
+  <% } %>
+</section>
+
+<section aria-labelledby="grades-heading">
+  <h2 id="grades-heading">Rangų pasiskirstymas</h2>
+  <% const maxGrade = Math.max(1, ...Object.values(s.grades)); %>
+  <table class="grade-dist">
+    <caption class="visually-hidden">Kiek kartų gautas kiekvienas rangas</caption>
+    <thead><tr><th scope="col">Rangas</th><th scope="col">Kiekis</th><th scope="col"><span class="visually-hidden">Diagrama</span></th></tr></thead>
+    <tbody>
+      <% for (const [grade, count] of Object.entries(s.grades)) { %>
+        <tr>
+          <th scope="row"><%- include('grade', { grade }) %></th>
+          <td><%= count %></td>
+          <td class="bar-cell" aria-hidden="true">
+            <span class="bar bar-<%= grade.toLowerCase() %>" style="width: <%= Math.round(count / maxGrade * 100) %>%"></span>
+          </td>
+        </tr>
+      <% } %>
+    </tbody>
+  </table>
+</section>
+
+<section aria-labelledby="monthly-heading">
+  <h2 id="monthly-heading">Tikslumas pagal mėnesius</h2>
+  <% if (s.monthly.length === 0) { %>
+    <p class="empty-state">Dar nėra duomenų.</p>
+  <% } else { %>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Mėnuo</th><th scope="col">Rezultatų</th><th scope="col">Vid. tikslumas</th><th scope="col">Sunkiausias ★</th></tr>
+        </thead>
+        <tbody>
+          <% for (const m of s.monthly) { %>
+            <tr><td><%= m.month %></td><td><%= m.count %></td><td><%= fmt.accuracy(m.avg_accuracy) %></td><td><%= fmt.stars(m.hardest_stars) %></td></tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+</section>
+
+<section aria-labelledby="bests-heading">
+  <h2 id="bests-heading">Asmeniniai rekordai</h2>
+  <p class="muted">Geriausias rezultatas kiekviename sudėtingume, sunkiausi viršuje.</p>
+  <% if (s.bests.length === 0) { %>
+    <p class="empty-state">Dar nėra rezultatų.</p>
+  <% } else { %>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Beatmap'as</th><th scope="col">★</th><th scope="col">Taškai</th>
+            <th scope="col">Tikslumas</th><th scope="col">Rangas</th><th scope="col">Bandymų</th><th scope="col">Data</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% for (const b of s.bests) { %>
+            <tr>
+              <td>
+                <% if (locals.printMode) { %><%= b.artist %> – <%= b.title %><% } else { %><a href="/rezultatai/<%= b.id %>"><%= b.artist %> – <%= b.title %></a><% } %>
+                <span class="muted">[<%= b.difficulty_name %>]</span>
+              </td>
+              <td><%= fmt.stars(b.star_rating) %></td>
+              <td><%= fmt.number(b.score) %></td>
+              <td><%= fmt.accuracy(b.accuracy) %></td>
+              <td><%- include('grade', { grade: b.grade }) %></td>
+              <td><%= b.attempts %></td>
+              <td><%= b.played_at %></td>
+            </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+</section>

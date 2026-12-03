@@ -1,0 +1,31 @@
+<%- include('../partials/header') %>
+
+<article class="report">
+  <div class="report-toolbar no-print">
+    <a href="/profilis">← Grįžti į profilį</a>
+    <button type="button" class="btn" data-print hidden>Spausdinti</button>
+    <span class="muted js-hide">Spausdinimui naudokite naršyklės meniu (Ctrl + P).</span>
+  </div>
+
+  <header class="report-header">
+    <p class="report-brand"><%= site.name %></p>
+    <h1>Žaidėjo pasiekimų ir įgūdžių suvestinė</h1>
+    <dl class="details report-meta">
+      <dt>Žaidėjas</dt><dd><%= currentUser.username %></dd>
+      <dt>Režimas</dt><dd>osu!standard, be modifikatorių</dd>
+      <dt>Sugeneruota</dt><dd><%= generatedAt %></dd>
+    </dl>
+  </header>
+
+  <%- include('../partials/playerStats', { stats, printMode: true }) %>
+
+  <footer class="report-footer">
+    <p class="muted">
+      Tikslumas = (300·n300 + 100·n100 + 50·n50) / (300 · objektų skaičius). Rangai skaičiuojami pagal osu!standard taisykles.
+      Visi skaičiai apskaičiuoti iš duomenų bazės ataskaitos sugeneravimo metu.
+    </p>
+  </footer>
+</article>
+
+<script src="/js/print.js" defer></script>
+<%- include('../partials/footer') %>
