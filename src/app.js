@@ -92,6 +92,12 @@ app.use((err, req, res, next) => {
   });
 });
 
-app.listen(config.port, () => {
-  console.log(`Serveris veikia: http://localhost:${config.port}`);
-});
+// Serveris paleidžiamas tik tiesiogiai vykdant šį failą (npm start).
+// Testai importuoja `app` ir patys paleidžia jį laisvame prievade.
+if (require.main === module) {
+  app.listen(config.port, () => {
+    console.log(`Serveris veikia: http://localhost:${config.port}`);
+  });
+}
+
+module.exports = app;

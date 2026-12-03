@@ -90,12 +90,3 @@ BEGIN
     SELECT RAISE(ABORT, 'combo_too_high')
     WHERE NEW.combo > (SELECT max_combo FROM beatmaps WHERE id = NEW.beatmap_id);
 END;
-
--- Jei beatmap'as jau turi rezultatų, jo objektų skaičiaus ir max combo keisti negalima
--- (kitaip esami rezultatai taptų neteisingi).
-CREATE TRIGGER beatmaps_lock_counts BEFORE UPDATE OF object_count, max_combo ON beatmaps
-WHEN EXISTS (SELECT 1 FROM scores WHERE beatmap_id = OLD.id)
-     AND (NEW.object_count <> OLD.object_count OR NEW.max_combo <> OLD.max_combo)
-BEGIN
-    SELECT RAISE(ABORT, 'beatmap_has_scores');
-END;

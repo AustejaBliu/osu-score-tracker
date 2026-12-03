@@ -11,7 +11,7 @@
   <% if (set) { %><a href="/beatmaps/<%= set.id %>">Vieša peržiūra</a><% } %>
 </div>
 
-<section class="form-page form-page-wide">
+<div class="form-page form-page-wide">
   <% if (!set) { %>
     <p class="muted">
       Duomenis paimkite iš osu! beatmap'o puslapio: ID yra adrese <code>osu.ppy.sh/beatmapsets/<strong>ID</strong></code>.
@@ -50,7 +50,7 @@
       }) %>
       <div class="field<%= errors.status ? ' has-error' : '' %>">
         <label for="f-status">Statusas <span aria-hidden="true" class="req">*</span></label>
-        <select id="f-status" name="status" required <% if (errors.status) { %>aria-invalid="true" aria-describedby="f-status-error"<% } %>>
+        <select id="f-status" name="status" <% if (errors.status) { %>aria-invalid="true" aria-describedby="f-status-error"<% } %>>
           <% for (const s of statuses) { %>
             <option value="<%= s %>" <%= values.status === s ? 'selected' : '' %>><%= fmt.status(s) %></option>
           <% } %>
@@ -64,7 +64,7 @@
       <a href="/admin/beatmaps">Atšaukti</a>
     </div>
   </form>
-</section>
+</div>
 
 <% if (set) { %>
   <section aria-labelledby="diffs-heading">

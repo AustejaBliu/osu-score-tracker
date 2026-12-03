@@ -1,13 +1,11 @@
-// Administravimas: beatmap'ų katalogo CRUD ir žaidėjų šalinimas.
+// Administravimas: beatmap'ų katalogo (dainų ir sudėtingumų) CRUD.
 // Visi šio failo maršrutai pasiekiami tik administratoriui (žr. router.use žemiau).
 const express = require('express');
 const { requireRole } = require('../middleware/auth');
 const beatmaps = require('../models/beatmapModel');
-const users = require('../models/userModel');
 const stats = require('../models/statsModel');
 const { validateBeatmapset, validateBeatmap, formatLength } = require('../services/beatmapValidation');
 const { STATUSES } = require('../services/filters');
-const upload = require('../services/upload');
 
 const router = express.Router();
 router.use(requireRole('admin'));
@@ -116,7 +114,6 @@ function renderBeatmapForm(res, status, { set, beatmap = null, values, errors })
   res.status(status).render('pages/admin/beatmapForm', {
     title: beatmap ? `Redaguoti sudėtingumą: ${beatmap.difficulty_name}` : 'Naujas sudėtingumas',
     set, beatmap, values, errors,
-    locked: Boolean(beatmap && beatmap.score_count > 0),
   });
 }
 
@@ -162,10 +159,6 @@ router.post('/sudetingumai/:id', loadBeatmap, (req, res) => {
   const { values, errors, data } = validateBeatmap(req.body);
   checkBeatmapUnique(b.set_id, data, errors, b.id);
 
-  // Jei jau yra rezultatų, objektų skaičiaus ir max combo keisti negalima (DB trigeris tai irgi saugo)
-  if (b.score_count > 0 && (data.max_combo !== b.max_combo || data.object_count !== b.object_count)) {
-    errors.object_count = 'Šis sudėtingumas turi rezultatų, todėl objektų skaičiaus ir max combo keisti negalima.';
-  }
   if (Object.keys(errors).length) return renderBeatmapForm(res, 422, { set, beatmap: b, values, errors });
 
   beatmaps.updateBeatmap(b.id, data);
@@ -194,48 +187,6 @@ router.post('/sudetingumai/:id/trinti', loadBeatmap, (req, res) => {
   beatmaps.deleteBeatmap(b.id);
   flash(req, 'success', `Sudėtingumas „${b.difficulty_name}“ ištrintas.`);
   res.redirect(`/admin/beatmaps/${b.set_id}`);
-});
-
-// ===== Naudotojai =====
-router.get('/naudotojai', (req, res) => {
-  res.render('pages/admin/users', { title: 'Naudotojai', list: users.listWithCounts() });
-});
-
-function loadPlayer(req, res, next) {
-  const id = toId(req.params.id);
-  req.player = id ? users.findById(id) : null;
-  if (!req.player) return next('route');
-  next();
-}
-
-const cannotDelete = (req) => req.player.role === 'admin'; // administratorių per UI šalinti negalima
-
-router.get('/naudotojai/:id/trinti', loadPlayer, (req, res) => {
-  if (cannotDelete(req)) {
-    flash(req, 'error', 'Administratoriaus paskyros ištrinti negalima.');
-    return res.redirect('/admin/naudotojai');
-  }
-  const scoreCount = users.listWithCounts().find((u) => u.id === req.player.id)?.score_count ?? 0;
-  res.render('pages/admin/confirmDelete', {
-    title: 'Ištrinti žaidėją',
-    what: `${req.player.username} (${req.player.email})`,
-    details: `Kartu bus ištrinti visi žaidėjo rezultatai (${scoreCount}) ir jų ekrano nuotraukos.`,
-    scoreCount: 0,
-    action: `/admin/naudotojai/${req.player.id}/trinti`,
-    back: '/admin/naudotojai',
-  });
-});
-
-router.post('/naudotojai/:id/trinti', loadPlayer, (req, res) => {
-  if (cannotDelete(req)) {
-    flash(req, 'error', 'Administratoriaus paskyros ištrinti negalima.');
-    return res.redirect('/admin/naudotojai');
-  }
-  const files = users.screenshotsOf(req.player.id); // failų vardus paimame prieš ištrinant įrašus
-  users.remove(req.player.id);
-  files.forEach(upload.deleteScreenshot);
-  flash(req, 'success', `Žaidėjas ${req.player.username} ir jo rezultatai ištrinti.`);
-  res.redirect('/admin/naudotojai');
 });
 
 module.exports = router;

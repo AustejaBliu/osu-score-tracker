@@ -28,9 +28,7 @@ function buildPlayerStats(user) {
     progress: computeProgress(recent.avg_accuracy, target),
     atTargetCount: target != null ? scores.countAtLeast(user.id, target) : null,
     sShare: summary.count ? Math.round((summary.s_count / summary.count) * 100) : null,
-    grades: scores.gradeDistribution(user.id),
-    bests: scores.personalBests(user.id, 10),
-    monthly: scores.monthly(user.id),
+    topScores: scores.topScores(user.id, 10),
   };
 }
 

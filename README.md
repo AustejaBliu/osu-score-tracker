@@ -31,7 +31,16 @@ npm start            # http://localhost:3000
 Nebūtina: nukopijuokite `.env.example` į `.env` ir nustatykite `SESSION_SECRET`.
 
 Kūrimo metu patogu `npm run dev` (serveris persikrauna pakeitus failus).
-Testai: `npm test`.
+
+## Testavimas
+
+```bash
+npm test   # 62 automatiniai testai: 32 vienetiniai + 30 integracinių (T01–T30)
+```
+
+Integraciniai testai (`tests/integration.test.js`) paleidžia tikrą serverį su **laikina** duomenų baze,
+todėl `database/app.sqlite` ir `uploads/` nepaliečiami. Testų ID atitinka testų matricą `docs/testu-matrica.md`,
+kurioje aprašytos ir naršyklės, prieinamumo bei validavimo patikros.
 
 ## Demonstracinės paskyros
 
@@ -57,7 +66,7 @@ public/             statiniai failai (CSS, JS)
 database/           schema.sql, seed.js, reset.js
 uploads/            įkeltos ekrano nuotraukos (nepasiekiamos tiesiogiai)
 tests/              automatizuoti testai
-docs/               diagramos ir ataskaita
+docs/               ER diagrama, duomenų modelis, testų matrica
 ```
 
 ## Funkcijos
@@ -66,7 +75,7 @@ docs/               diagramos ir ataskaita
 |---|---|
 | Svečias | beatmap'ų paieška (pavadinimas, ★ intervalas, statusas), lyderių lentelės, rezultatų peržiūra, tema |
 | Žaidėjas | savo rezultatų CRUD su ekrano nuotrauka, paieška (daina, rangas, min. tikslumas, min. ★), profilis su progresu link tikslo, spausdinama suvestinė |
-| Administratorius | beatmapset'ų ir sudėtingumų CRUD, rezultatų moderavimas, žaidėjų šalinimas |
+| Administratorius | dainų (beatmapset'ų) ir sudėtingumų CRUD, rezultatų moderavimas (šalinimas) |
 
 Pagrindiniai adresai: `/beatmaps`, `/mano-rezultatai`, `/rezultatai/naujas`, `/profilis`, `/profilis/ataskaita`, `/admin`.
 
@@ -79,11 +88,11 @@ Vientisumo taisyklės:
 - ištrynus naudotoją, jo rezultatai ištrinami (`ON DELETE CASCADE`);
 - beatmap'o, turinčio rezultatų, ištrinti negalima (`ON DELETE RESTRICT`);
 - trigeriai tikrina, kad 300+100+50+miss = beatmap'o objektų skaičius ir combo ≤ max combo;
-- beatmap'o objektų skaičiaus ir max combo negalima keisti, jei jau yra rezultatų.
 
 ## Žinomi apribojimai
 
 - Palaikomas tik osu!standard režimas, rezultatai be modifikatorių.
+- Jei administratorius pakeičia sudėtingumo objektų skaičių, jau įrašyti rezultatai neperskaičiuojami.
 - Demonstraciniai taškų skaičiai sugeneruoti, o beatmap'ų duomenys tikri.
 
 ## Trečiųjų šalių ištekliai

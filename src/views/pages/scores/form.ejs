@@ -71,13 +71,8 @@
         <%- include('../../partials/field', num('n50', '50')) %>
         <%- include('../../partials/field', num('nmiss', 'Miss')) %>
       </div>
-      <p class="hint js-only" hidden>
-        <button type="button" class="btn btn-small btn-ghost" id="fill-300">Apskaičiuoti 300 automatiškai</button>
-      </p>
 
       <%- include('../../partials/field', num('combo', 'Didžiausias combo', { hint: 'Skaičius be „x“.' })) %>
-
-      <div class="preview js-only" hidden aria-live="polite" id="score-preview"></div>
 
       <%- include('../../partials/field', {
         name: 'played_at', label: 'Žaidimo data', type: 'date', value: values.played_at, error: errors.played_at,

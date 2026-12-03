@@ -202,11 +202,6 @@ legend { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.6rem; padding: 0;
 .field-check label { margin: 0; font-weight: 400; }
 .field input[type="file"] { padding: 0.4rem; }
 .form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
-.preview {
-  padding: 0.6rem 0.8rem; margin-bottom: 1rem;
-  background: var(--accent-soft); border-radius: 8px; font-weight: 600;
-}
-.preview-warning { background: var(--error-bg); color: var(--error-text); }
 
 /* ===== Paieškos / filtrų juosta ===== */
 .filter-bar {
@@ -303,13 +298,6 @@ progress::-webkit-progress-value { background: var(--accent); border-radius: 999
 progress::-moz-progress-bar { background: var(--accent); border-radius: 999px; }
 .progress-value { font-weight: 700; color: var(--accent); }
 .ok-text { color: var(--success-text); }
-
-.grade-dist { max-width: 32rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
-.grade-dist th, .grade-dist td { padding: 0.35rem 0.8rem; }
-.bar-cell { width: 70%; }
-.bar { display: block; height: 0.9rem; border-radius: 4px; }
-.bar-ss { background: #8a6d00; } .bar-s { background: #a35c00; } .bar-a { background: #2e7d32; }
-.bar-b { background: #1565c0; } .bar-c { background: #6a1b9a; } .bar-d { background: #b71c1c; }
 
 /* ===== Spausdinama ataskaita ===== */
 .report-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
@@ -427,6 +415,6 @@ tbody tr:last-child td { border-bottom: none; }
   h2 { break-after: avoid; margin-top: 1.25rem; }
   tr, .stat, .explain { break-inside: avoid; }
   thead { display: table-header-group; } /* antraštė kartojama kiekviename puslapyje */
-  .grade, .bar { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .grade { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   progress { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }

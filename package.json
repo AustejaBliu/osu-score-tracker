@@ -11,7 +11,7 @@
     "start": "node --disable-warning=ExperimentalWarning src/app.js",
     "dev": "node --disable-warning=ExperimentalWarning --watch src/app.js",
     "db:reset": "node --disable-warning=ExperimentalWarning database/reset.js",
-    "test": "node --test \"tests/**/*.test.js\""
+    "test": "node --disable-warning=ExperimentalWarning --test \"tests/**/*.test.js\""
   },
   "license": "UNLICENSED",
   "dependencies": {

@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1590 852" width="1590" height="852" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" role="img" aria-labelledby="er-title">
+<title id="er-title">osu! Score Tracker – esybių ir ryšių diagrama</title>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="795.0" y="44" text-anchor="middle" font-size="22" font-weight="700" fill="#2a1f25">osu! Score Tracker – esybių ir ryšių (ER) diagrama</text>
+<g stroke="#444" stroke-width="1.8" fill="none"><path d="M660 127.0 H770.0 V153.0 H880" fill="none"/><line x1="670" y1="119.0" x2="670" y2="135.0"/><line x1="677" y1="119.0" x2="677" y2="135.0"/><line x1="864" y1="153.0" x2="880" y2="144.0"/><line x1="864" y1="153.0" x2="880" y2="153.0"/><line x1="864" y1="153.0" x2="880" y2="162.0"/><circle cx="857" cy="153.0" r="5.5" fill="#fff"/><text x="690" y="117.0" text-anchor="middle" font-size="13" font-weight="600" fill="#c2185b">1</text><text x="846" y="143.0" text-anchor="middle" font-size="13" font-weight="600" fill="#c2185b">0..∗</text><path d="M660 467.0 H770.0 V573.0 H880" fill="none"/><line x1="670" y1="459.0" x2="670" y2="475.0"/><line x1="677" y1="459.0" x2="677" y2="475.0"/><line x1="864" y1="573.0" x2="880" y2="564.0"/><line x1="864" y1="573.0" x2="880" y2="573.0"/><line x1="864" y1="573.0" x2="880" y2="582.0"/><circle cx="857" cy="573.0" r="5.5" fill="#fff"/><text x="690" y="457.0" text-anchor="middle" font-size="13" font-weight="600" fill="#c2185b">1</text><text x="846" y="563.0" text-anchor="middle" font-size="13" font-weight="600" fill="#c2185b">0..∗</text><path d="M1420 547.0 H1480 V179.0 H1420" fill="none"/><line x1="1430" y1="539.0" x2="1430" y2="555.0"/><line x1="1437" y1="539.0" x2="1437" y2="555.0"/><line x1="1436" y1="179.0" x2="1420" y2="170.0"/><line x1="1436" y1="179.0" x2="1420" y2="179.0"/><line x1="1436" y1="179.0" x2="1420" y2="188.0"/><circle cx="1443" cy="179.0" r="5.5" fill="#fff"/><text x="1450" y="567.0" text-anchor="middle" font-size="13" font-weight="600" fill="#c2185b">1</text><text x="1456" y="169.0" text-anchor="middle" font-size="13" font-weight="600" fill="#c2185b">0..∗</text><path d="M120 127.0 H84 V675.0 H120" fill="none" stroke-dasharray="7 5"/><line x1="110" y1="119.0" x2="110" y2="135.0"/><circle cx="98" cy="127.0" r="5.5" fill="#fff"/><line x1="104" y1="675.0" x2="120" y2="666.0"/><line x1="104" y1="675.0" x2="120" y2="675.0"/><line x1="104" y1="675.0" x2="120" y2="684.0"/><circle cx="97" cy="675.0" r="5.5" fill="#fff"/><text x="94" y="115.0" text-anchor="middle" font-size="13" font-weight="600" fill="#c2185b">0..1</text><text x="90" y="697.0" text-anchor="middle" font-size="13" font-weight="600" fill="#c2185b">0..∗</text></g>
+<g class="table">
+<rect x="120" y="80" width="540" height="216" rx="6" fill="#fff" stroke="#c2185b" stroke-width="2"/>
+<path d="M120 86 a6 6 0 0 1 6 -6 h528 a6 6 0 0 1 6 6 v28 h-540 z" fill="#c2185b"/>
+<text x="390.0" y="102" text-anchor="middle" fill="#fff" font-weight="700" font-size="16">users</text>
+<text x="132" y="131.5" font-size="12" font-weight="700" fill="#555">PK</text>
+<text x="178" y="131.5" font-size="13.5" font-weight="700" text-decoration="underline">id</text>
+<text x="382" y="131.5" font-size="13" fill="#333">INTEGER</text>
+<rect x="121" y="140" width="538" height="26" fill="#f7f3f5"/>
+<text x="132" y="157.5" font-size="12" fill="#555">UQ</text>
+<text x="178" y="157.5" font-size="13.5">username</text>
+<text x="382" y="157.5" font-size="13" fill="#333">TEXT, 3–20 simb., NOCASE</text>
+<text x="132" y="183.5" font-size="12" fill="#555">UQ</text>
+<text x="178" y="183.5" font-size="13.5">email</text>
+<text x="382" y="183.5" font-size="13" fill="#333">TEXT, ≤ 254 simb., NOCASE</text>
+<rect x="121" y="192" width="538" height="26" fill="#f7f3f5"/>
+<text x="132" y="209.5" font-size="12" fill="#555"></text>
+<text x="178" y="209.5" font-size="13.5">password_hash</text>
+<text x="382" y="209.5" font-size="13" fill="#333">TEXT (bcrypt, 12 raundų)</text>
+<text x="132" y="235.5" font-size="12" fill="#555"></text>
+<text x="178" y="235.5" font-size="13.5">role</text>
+<text x="382" y="235.5" font-size="13" fill="#333">TEXT ∈ {player, admin}</text>
+<rect x="121" y="244" width="538" height="26" fill="#f7f3f5"/>
+<text x="132" y="261.5" font-size="12" fill="#555"></text>
+<text x="178" y="261.5" font-size="13.5">target_accuracy</text>
+<text x="382" y="261.5" font-size="13" fill="#333">REAL NULL, 0–100</text>
+<text x="132" y="287.5" font-size="12" fill="#555"></text>
+<text x="178" y="287.5" font-size="13.5">created_at</text>
+<text x="382" y="287.5" font-size="13" fill="#333">TEXT (datetime)</text>
+</g>
+<g class="table">
+<rect x="880" y="80" width="540" height="364" rx="6" fill="#fff" stroke="#a35c00" stroke-width="2"/>
+<path d="M880 86 a6 6 0 0 1 6 -6 h528 a6 6 0 0 1 6 6 v28 h-540 z" fill="#a35c00"/>
+<text x="1150.0" y="102" text-anchor="middle" fill="#fff" font-weight="700" font-size="16">scores</text>
+<text x="892" y="131.5" font-size="12" font-weight="700" fill="#555">PK</text>
+<text x="938" y="131.5" font-size="13.5" font-weight="700" text-decoration="underline">id</text>
+<text x="1142" y="131.5" font-size="13" fill="#333">INTEGER</text>
+<rect x="881" y="140" width="538" height="26" fill="#f7f3f5"/>
+<text x="892" y="157.5" font-size="12" font-weight="700" fill="#555">FK</text>
+<text x="938" y="157.5" font-size="13.5" font-weight="700">user_id</text>
+<text x="1142" y="157.5" font-size="13" fill="#333">INTEGER → users.id</text>
+<text x="892" y="183.5" font-size="12" font-weight="700" fill="#555">FK</text>
+<text x="938" y="183.5" font-size="13.5" font-weight="700">beatmap_id</text>
+<text x="1142" y="183.5" font-size="13" fill="#333">INTEGER → beatmaps.id</text>
+<rect x="881" y="192" width="538" height="26" fill="#f7f3f5"/>
+<text x="892" y="209.5" font-size="12" fill="#555"></text>
+<text x="938" y="209.5" font-size="13.5">score</text>
+<text x="1142" y="209.5" font-size="13" fill="#333">INTEGER ≥ 0</text>
+<text x="892" y="235.5" font-size="12" fill="#555"></text>
+<text x="938" y="235.5" font-size="13.5">n300, n100, n50, nmiss</text>
+<text x="1142" y="235.5" font-size="13" fill="#333">INTEGER ≥ 0</text>
+<rect x="881" y="244" width="538" height="26" fill="#f7f3f5"/>
+<text x="892" y="261.5" font-size="12" fill="#555"></text>
+<text x="938" y="261.5" font-size="13.5">combo</text>
+<text x="1142" y="261.5" font-size="13" fill="#333">INTEGER ≥ 0, ≤ max_combo ‡</text>
+<text x="892" y="287.5" font-size="12" fill="#555"></text>
+<text x="938" y="287.5" font-size="13.5">accuracy †</text>
+<text x="1142" y="287.5" font-size="13" fill="#333">REAL, 0–100</text>
+<rect x="881" y="296" width="538" height="26" fill="#f7f3f5"/>
+<text x="892" y="313.5" font-size="12" fill="#555"></text>
+<text x="938" y="313.5" font-size="13.5">grade †</text>
+<text x="1142" y="313.5" font-size="13" fill="#333">TEXT ∈ {SS, S, A, B, C, D}</text>
+<text x="892" y="339.5" font-size="12" fill="#555"></text>
+<text x="938" y="339.5" font-size="13.5">played_at</text>
+<text x="1142" y="339.5" font-size="13" fill="#333">TEXT, tikra data YYYY-MM-DD</text>
+<rect x="881" y="348" width="538" height="26" fill="#f7f3f5"/>
+<text x="892" y="365.5" font-size="12" fill="#555"></text>
+<text x="938" y="365.5" font-size="13.5">screenshot_path</text>
+<text x="1142" y="365.5" font-size="13" fill="#333">TEXT NULL</text>
+<text x="892" y="391.5" font-size="12" fill="#555"></text>
+<text x="938" y="391.5" font-size="13.5">created_at, updated_at</text>
+<text x="1142" y="391.5" font-size="13" fill="#333">TEXT (datetime)</text>
+<text x="892" y="418" font-size="11" fill="#555">† apskaičiuojama serveryje iš n300/n100/n50/nmiss (sąmoninga denormalizacija)</text>
+<text x="892" y="436" font-size="11" fill="#555">‡ trigeris: n300+n100+n50+nmiss = object_count; combo ≤ max_combo</text>
+</g>
+<g class="table">
+<rect x="120" y="420" width="540" height="294" rx="6" fill="#fff" stroke="#1565c0" stroke-width="2"/>
+<path d="M120 426 a6 6 0 0 1 6 -6 h528 a6 6 0 0 1 6 6 v28 h-540 z" fill="#1565c0"/>
+<text x="390.0" y="442" text-anchor="middle" fill="#fff" font-weight="700" font-size="16">beatmapsets</text>
+<text x="132" y="471.5" font-size="12" font-weight="700" fill="#555">PK</text>
+<text x="178" y="471.5" font-size="13.5" font-weight="700" text-decoration="underline">id</text>
+<text x="382" y="471.5" font-size="13" fill="#333">INTEGER</text>
+<rect x="121" y="480" width="538" height="26" fill="#f7f3f5"/>
+<text x="132" y="497.5" font-size="12" fill="#555">UQ</text>
+<text x="178" y="497.5" font-size="13.5">osu_set_id</text>
+<text x="382" y="497.5" font-size="13" fill="#333">INTEGER &gt; 0</text>
+<text x="132" y="523.5" font-size="12" fill="#555"></text>
+<text x="178" y="523.5" font-size="13.5">title</text>
+<text x="382" y="523.5" font-size="13" fill="#333">TEXT, 1–200 simb.</text>
+<rect x="121" y="532" width="538" height="26" fill="#f7f3f5"/>
+<text x="132" y="549.5" font-size="12" fill="#555"></text>
+<text x="178" y="549.5" font-size="13.5">artist</text>
+<text x="382" y="549.5" font-size="13" fill="#333">TEXT, 1–200 simb.</text>
+<text x="132" y="575.5" font-size="12" fill="#555"></text>
+<text x="178" y="575.5" font-size="13.5">mapper</text>
+<text x="382" y="575.5" font-size="13" fill="#333">TEXT, 1–50 simb.</text>
+<rect x="121" y="584" width="538" height="26" fill="#f7f3f5"/>
+<text x="132" y="601.5" font-size="12" fill="#555"></text>
+<text x="178" y="601.5" font-size="13.5">bpm</text>
+<text x="382" y="601.5" font-size="13" fill="#333">REAL, 0–1000</text>
+<text x="132" y="627.5" font-size="12" fill="#555"></text>
+<text x="178" y="627.5" font-size="13.5">length_sec</text>
+<text x="382" y="627.5" font-size="13" fill="#333">INTEGER &gt; 0</text>
+<rect x="121" y="636" width="538" height="26" fill="#f7f3f5"/>
+<text x="132" y="653.5" font-size="12" fill="#555"></text>
+<text x="178" y="653.5" font-size="13.5">status</text>
+<text x="382" y="653.5" font-size="13" fill="#333">TEXT ∈ {ranked, approved, loved}</text>
+<text x="132" y="679.5" font-size="12" font-weight="700" fill="#555">FK</text>
+<text x="178" y="679.5" font-size="13.5" font-weight="700">created_by</text>
+<text x="382" y="679.5" font-size="13" fill="#333">INTEGER NULL → users.id</text>
+<rect x="121" y="688" width="538" height="26" fill="#f7f3f5"/>
+<text x="132" y="705.5" font-size="12" fill="#555"></text>
+<text x="178" y="705.5" font-size="13.5">created_at</text>
+<text x="382" y="705.5" font-size="13" fill="#333">TEXT (datetime)</text>
+</g>
+<g class="table">
+<rect x="880" y="500" width="540" height="242" rx="6" fill="#fff" stroke="#2e7d32" stroke-width="2"/>
+<path d="M880 506 a6 6 0 0 1 6 -6 h528 a6 6 0 0 1 6 6 v28 h-540 z" fill="#2e7d32"/>
+<text x="1150.0" y="522" text-anchor="middle" fill="#fff" font-weight="700" font-size="16">beatmaps</text>
+<text x="892" y="551.5" font-size="12" font-weight="700" fill="#555">PK</text>
+<text x="938" y="551.5" font-size="13.5" font-weight="700" text-decoration="underline">id</text>
+<text x="1142" y="551.5" font-size="13" fill="#333">INTEGER</text>
+<rect x="881" y="560" width="538" height="26" fill="#f7f3f5"/>
+<text x="892" y="577.5" font-size="12" font-weight="700" fill="#555">FK</text>
+<text x="938" y="577.5" font-size="13.5" font-weight="700">set_id</text>
+<text x="1142" y="577.5" font-size="13" fill="#333">INTEGER → beatmapsets.id</text>
+<text x="892" y="603.5" font-size="12" fill="#555">UQ</text>
+<text x="938" y="603.5" font-size="13.5">osu_beatmap_id</text>
+<text x="1142" y="603.5" font-size="13" fill="#333">INTEGER &gt; 0</text>
+<rect x="881" y="612" width="538" height="26" fill="#f7f3f5"/>
+<text x="892" y="629.5" font-size="12" fill="#555">UQ*</text>
+<text x="938" y="629.5" font-size="13.5">difficulty_name</text>
+<text x="1142" y="629.5" font-size="13" fill="#333">TEXT, 1–80 simb.</text>
+<text x="892" y="655.5" font-size="12" fill="#555"></text>
+<text x="938" y="655.5" font-size="13.5">star_rating</text>
+<text x="1142" y="655.5" font-size="13" fill="#333">REAL, 0–20</text>
+<rect x="881" y="664" width="538" height="26" fill="#f7f3f5"/>
+<text x="892" y="681.5" font-size="12" fill="#555"></text>
+<text x="938" y="681.5" font-size="13.5">max_combo</text>
+<text x="1142" y="681.5" font-size="13" fill="#333">INTEGER &gt; 0</text>
+<text x="892" y="707.5" font-size="12" fill="#555"></text>
+<text x="938" y="707.5" font-size="13.5">object_count</text>
+<text x="1142" y="707.5" font-size="13" fill="#333">INTEGER, 1 … max_combo</text>
+<text x="892" y="734" font-size="11" fill="#555">* UNIQUE (set_id, difficulty_name)</text>
+</g>
+<text x="770.0" y="97.0" text-anchor="middle" font-size="12" font-weight="700" fill="#333" stroke="#fff" stroke-width="4" paint-order="stroke">žaidėjas įrašo rezultatus</text><text x="770.0" y="112.0" text-anchor="middle" font-size="12" fill="#333" stroke="#fff" stroke-width="4" paint-order="stroke">ON DELETE CASCADE</text><text x="770.0" y="439.0" text-anchor="middle" font-size="12" font-weight="700" fill="#333" stroke="#fff" stroke-width="4" paint-order="stroke">dainos sudėtingumai</text><text x="770.0" y="454.0" text-anchor="middle" font-size="12" fill="#333" stroke="#fff" stroke-width="4" paint-order="stroke">ON DELETE CASCADE</text><text x="1490" y="363.0" text-anchor="start" font-size="12" font-weight="700" fill="#333" stroke="#fff" stroke-width="4" paint-order="stroke">rezultatas</text><text x="1490" y="378.0" text-anchor="start" font-size="12" fill="#333" stroke="#fff" stroke-width="4" paint-order="stroke">sudėtingume</text><text x="1490" y="393.0" text-anchor="start" font-size="12" fill="#333" stroke="#fff" stroke-width="4" paint-order="stroke">ON DELETE</text><text x="1490" y="408.0" text-anchor="start" font-size="12" fill="#333" stroke="#fff" stroke-width="4" paint-order="stroke">RESTRICT</text><g transform="translate(50 401.0) rotate(-90)"><text x="0" y="0" text-anchor="middle" font-size="12" font-weight="700" fill="#333" stroke="#fff" stroke-width="4" paint-order="stroke">administratorius pridėjo</text><text x="0" y="15" text-anchor="middle" font-size="12" fill="#333" stroke="#fff" stroke-width="4" paint-order="stroke">ON DELETE SET NULL</text></g>
+<g stroke="#444" stroke-width="1.6" fill="none">
+<line x1="120" y1="790" x2="170" y2="790"/>
+<line x1="130" y1="782" x2="130" y2="798"/><line x1="137" y1="782" x2="137" y2="798"/>
+<line x1="330" y1="790" x2="380" y2="790"/>
+<line x1="364" y1="790" x2="380" y2="781"/><line x1="364" y1="790" x2="380" y2="790"/><line x1="364" y1="790" x2="380" y2="799"/><circle cx="357" cy="790" r="5.5" fill="#fff"/>
+<line x1="600" y1="790" x2="650" y2="790"/>
+<line x1="610" y1="782" x2="610" y2="798"/><circle cx="622" cy="790" r="5.5" fill="#fff"/>
+<line x1="850" y1="790" x2="900" y2="790" stroke-dasharray="7 5"/>
+</g>
+<text x="180" y="794" font-size="12">lygiai vienas (1)</text>
+<text x="390" y="794" font-size="12">nulis arba daug (0..*)</text>
+<text x="660" y="794" font-size="12">nulis arba vienas (0..1)</text>
+<text x="910" y="794" font-size="12">neprivalomas ryšys (FK gali būti NULL)</text>
+<text x="120" y="822" font-size="12" fill="#555">PK – pirminis raktas, FK – išorinis raktas, UQ – unikali reikšmė. Visi ryšiai „vienas su daugeliu“. PRAGMA foreign_keys = ON.</text>
+</svg>
