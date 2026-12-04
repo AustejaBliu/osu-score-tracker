@@ -8,11 +8,11 @@ const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const multer = require('multer');
-const config = require('../config');
+const paths = require('../paths');
 
 const MAX_BYTES = 2 * 1024 * 1024; // 2 MB
 
-fs.mkdirSync(config.uploadsDir, { recursive: true });
+fs.mkdirSync(paths.uploadsDir, { recursive: true });
 
 const upload = multer({
   storage: multer.memoryStorage(),
@@ -53,7 +53,7 @@ function checkScreenshot(req) {
 function saveScreenshot(file) {
   const ext = detectImageType(file.buffer);
   const filename = `${crypto.randomUUID()}.${ext}`;
-  fs.writeFileSync(path.join(config.uploadsDir, filename), file.buffer, { flag: 'wx' });
+  fs.writeFileSync(path.join(paths.uploadsDir, filename), file.buffer, { flag: 'wx' });
   return filename;
 }
 
@@ -61,7 +61,7 @@ function saveScreenshot(file) {
 const SAFE_NAME = /^[0-9a-f-]{36}\.(png|jpg)$/;
 
 function screenshotPath(filename) {
-  return SAFE_NAME.test(filename ?? '') ? path.join(config.uploadsDir, filename) : null;
+  return SAFE_NAME.test(filename ?? '') ? path.join(paths.uploadsDir, filename) : null;
 }
 
 function deleteScreenshot(filename) {

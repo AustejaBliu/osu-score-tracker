@@ -56,6 +56,7 @@ kurioje aprašytos ir naršyklės, prieinamumo bei validavimo patikros.
 src/
   app.js            Express konfigūracija, tarpinė PĮ, klaidų tvarkymas
   config.js         konfigūracija (.env)
+  paths.js          DB ir įkėlimų vieta (testai naudoja laikiną DB)
   db.js             prisijungimas prie SQLite
   routes/           užklausų apdorojimas (maršrutai)
   models/           prieiga prie duomenų (SQL užklausos)

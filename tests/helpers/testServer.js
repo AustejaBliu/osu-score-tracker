@@ -15,6 +15,11 @@ createDatabase(process.env.DB_PATH);
 
 const app = require('../../src/app');
 
+// Apsauga: jei kelias kažkodėl nerodo į laikiną aplanką, testai nevykdomi
+if (!require('../../src/paths').dbPath.startsWith(tmpDir)) {
+  throw new Error('Testai turi naudoti laikiną DB, o ne database/app.sqlite');
+}
+
 async function startServer() {
   const server = await new Promise((resolve) => {
     const s = app.listen(0, '127.0.0.1', () => resolve(s));
@@ -26,8 +31,16 @@ async function startServer() {
     uploadedFiles: () => fs.readdirSync(process.env.UPLOADS_DIR),
     db: () => require('../../src/db').get(),
     async stop() {
+      server.closeAllConnections?.();
       await new Promise((resolve) => server.close(resolve));
-      fs.rmSync(tmpDir, { recursive: true, force: true });
+      // Windows neleidžia trinti atidaryto failo: pirmiau uždaroma DB
+      require('../../src/db').close();
+      try {
+        fs.rmSync(tmpDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+      } catch (err) {
+        // Laikino aplanko nepavyko ištrinti – testų rezultatui tai neturi įtakos
+        console.warn('Nepavyko ištrinti laikino aplanko:', tmpDir, err.code);
+      }
     },
   };
 }

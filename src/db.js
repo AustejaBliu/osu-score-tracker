@@ -2,7 +2,7 @@
 // Naudojamas Node.js įtaisytas modulis node:sqlite – nereikia jokių papildomų paketų ar kompiliavimo.
 const { DatabaseSync } = require('node:sqlite');
 const fs = require('node:fs');
-const config = require('./config');
+const paths = require('./paths');
 
 function open(dbPath) {
   const db = new DatabaseSync(dbPath);
@@ -27,13 +27,21 @@ function transaction(db, fn) {
 let db = null;
 function get() {
   if (!db) {
-    if (!fs.existsSync(config.dbPath)) {
+    if (!fs.existsSync(paths.dbPath)) {
       console.error('Duomenų bazė nerasta. Pirmiausia paleiskite: npm run db:reset');
       process.exit(1);
     }
-    db = open(config.dbPath);
+    db = open(paths.dbPath);
   }
   return db;
 }
 
-module.exports = { open, transaction, get };
+// Uždaro prisijungimą (naudoja testai, kad Windows leistų ištrinti laikiną DB failą)
+function close() {
+  if (db) {
+    db.close();
+    db = null;
+  }
+}
+
+module.exports = { open, transaction, get, close };
