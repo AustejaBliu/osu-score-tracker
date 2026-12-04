@@ -5,7 +5,7 @@
 
 <form action="/beatmaps" method="get" class="filter-bar" role="search" aria-label="Beatmap'ų paieška">
   <div class="field">
-    <label for="f-q">Pavadinimas, atlikėjas ar maperis</label>
+    <label for="f-q">Pavadinimas, atlikėjas ar mapper</label>
     <input id="f-q" name="q" type="search" value="<%= values.q %>" maxlength="100">
   </div>
   <div class="field field-narrow<%= errors.min_stars ? ' has-error' : '' %>">
@@ -49,7 +49,7 @@
     <% for (const set of sets) { %>
       <li class="card">
         <h2 class="card-title"><a href="/beatmaps/<%= set.id %>"><%= set.title %></a></h2>
-        <p class="card-sub"><%= set.artist %> · <span class="muted">mapė <%= set.mapper %></span></p>
+        <p class="card-sub"><%= set.artist %> · <span class="muted">mapper <%= set.mapper %></span></p>
         <p class="card-meta">
           <span class="status-badge status-<%= set.status %>"><%= fmt.status(set.status) %></span>
           <span><%= set.bpm %> BPM</span>

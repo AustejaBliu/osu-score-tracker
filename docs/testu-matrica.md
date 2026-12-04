@@ -1,6 +1,6 @@
 # Testų matrica
 
-Testavimo data: 2026-12-03. Automatiniai testai paleidžiami komanda `npm test`.
+Testavimo data: 2026-12-04. Automatiniai testai paleidžiami komanda `npm test`.
 
 ## Suvestinė
 
@@ -82,10 +82,13 @@ Patikrinta su Chromium 158 (Playwright), axe-core 4.14.1 ir W3C Nu HTML Checker 
 | 7 | HTML įspėjimas: `<section>` be antraštės | W3C validatorius | Pakeista į `<div>` |
 | 8 | Konsolėje 404 dėl `/favicon.ico` | Konsolės patikra | Pridėta `favicon.svg` |
 | 9 | Progreso tekste rašyta „paskutinių 10“, nors rezultatų mažiau | Vizualinė patikra | Rodomas faktinis skaičius |
+| 10 | Automatiniai testai įrašė duomenis į tikrą `database/app.sqlite`, kai `config.js` neturėjo laikinos DB nuostatos | Kataloge atsirado „Testinė daina“ | Keliai perkelti į `src/paths.js`; testai sustoja, jei DB nėra laikina |
+| 11 | Windows sistemoje testai baigdavosi klaida EPERM (nepavyko ištrinti laikino aplanko) | `npm test` Windows kompiuteryje | Prieš trinant uždaroma DB, trynimas kartojamas |
 
 ## Žinomi apribojimai
 
 - Sesijos saugomos serverio atmintyje: perkrovus serverį reikia prisijungti iš naujo.
 - Palaikomas tik osu!standard režimas, rezultatai be modifikatorių; taškų skaičių įveda žaidėjas.
 - Jei administratorius pakeičia sudėtingumo objektų skaičių, jau įrašyti rezultatai neperskaičiuojami.
+- Tikslumas skaičiuojamas tik iš 300 / 100 / 50 / miss; osu!(lazer) dar įskaito slider galus, todėl jo rodomas tikslumas gali šiek tiek skirtis.
 - SQLite neturi naudotojų paskyrų – DB prieiga ribojama failo teisėmis (failas ne `public/` aplanke).

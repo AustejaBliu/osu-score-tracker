@@ -18,8 +18,6 @@ module.exports = {
   rootDir,
   isProduction,
   port: Number(process.env.PORT) || 3000,
-  dbPath: path.join(rootDir, 'database', 'app.sqlite'),
-  uploadsDir: path.join(rootDir, 'uploads'),
   sessionSecret: process.env.SESSION_SECRET || 'dev-only-secret-change-me',
   site: {
     name: 'osu! Score Tracker',
