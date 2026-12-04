@@ -1,5 +1,6 @@
 // osu!standard tikslumo ir rango skaičiavimas iš paspaudimų skaičių.
-// Šaltinis: https://osu.ppy.sh/wiki/en/Gameplay/Accuracy ir https://osu.ppy.sh/wiki/en/Gameplay/Grade
+// Šaltiniai: https://osu.ppy.sh/wiki/en/Gameplay/Accuracy ir osu!(lazer) rangų ribos
+// https://osu.ppy.sh/wiki/en/Client/Release_stream/Lazer/Feature_comparison
 
 function totalHits({ n300, n100, n50, nmiss }) {
   return n300 + n100 + n50 + nmiss;
@@ -13,19 +14,18 @@ function calculateAccuracy(hits) {
   return Math.round((points / (300 * total)) * 100 * 100) / 100; // 2 skaičiai po kablelio
 }
 
-// Rangas priklauso nuo 300-ų dalies, 50-ų dalies ir miss skaičiaus (ne tiesiogiai nuo tikslumo).
+// Rangas pagal osu!(lazer) taisykles – priklauso tik nuo tikslumo (ir S – nuo miss'ų).
+// Naudojamas neapvalintas tikslumas, kad pvz. 94.996 % nebūtų laikoma 95 %.
 function calculateGrade(hits) {
   const total = totalHits(hits);
   if (total === 0) return 'D';
-  const ratio300 = hits.n300 / total;
-  const ratio50 = hits.n50 / total;
-  const noMiss = hits.nmiss === 0;
+  const acc = (300 * hits.n300 + 100 * hits.n100 + 50 * hits.n50) / (300 * total);
 
-  if (hits.n300 === total) return 'SS';
-  if (ratio300 > 0.9 && ratio50 <= 0.01 && noMiss) return 'S';
-  if ((ratio300 > 0.8 && noMiss) || ratio300 > 0.9) return 'A';
-  if ((ratio300 > 0.7 && noMiss) || ratio300 > 0.8) return 'B';
-  if (ratio300 > 0.6) return 'C';
+  if (hits.n300 === total) return 'SS';              // 100 %
+  if (acc >= 0.95 && hits.nmiss === 0) return 'S';  // ≥ 95 % ir nė vieno miss
+  if (acc >= 0.9) return 'A';                        // ≥ 90 % (arba ≥ 95 % su miss'ais)
+  if (acc >= 0.8) return 'B';
+  if (acc >= 0.7) return 'C';
   return 'D';
 }
 

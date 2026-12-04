@@ -46,7 +46,6 @@
 <%
   const total = score.n300 + score.n100 + score.n50 + score.nmiss;
   const points = 300 * score.n300 + 100 * score.n100 + 50 * score.n50;
-  const pct = (n) => (n / total * 100).toFixed(1);
 %>
 <section class="explain" aria-labelledby="calc-heading">
   <h2 id="calc-heading">Kaip apskaičiuota</h2>
@@ -56,18 +55,18 @@
     = <%= fmt.number(points) %> / <%= fmt.number(300 * total) %> = <strong><%= fmt.accuracy(score.accuracy) %></strong>
   </p>
   <p>
-    <strong>Rangas</strong> priklauso nuo 300-ų dalies (<%= pct(score.n300) %> %), 50-ų dalies (<%= pct(score.n50) %> %)
-    ir to, ar buvo miss'ų (<%= score.nmiss %>). Pagal osu! taisykles tai yra rangas <strong><%= score.grade %></strong>.
+    <strong>Rangas</strong> priklauso nuo tikslumo (<%= fmt.accuracy(score.accuracy) %>) ir to, ar buvo miss'ų
+    (<%= score.nmiss %>). Pagal osu!(lazer) taisykles tai yra rangas <strong><%= score.grade %></strong>.
   </p>
   <details>
-    <summary>osu!standard rangų taisyklės</summary>
+    <summary>osu!(lazer) rangų taisyklės</summary>
     <ul>
-      <li><strong>SS</strong> – visi 300.</li>
-      <li><strong>S</strong> – daugiau nei 90 % 300-ų, ne daugiau 1 % 50-ų ir nė vieno miss.</li>
-      <li><strong>A</strong> – daugiau nei 80 % 300-ų be miss, arba daugiau nei 90 % 300-ų.</li>
-      <li><strong>B</strong> – daugiau nei 70 % 300-ų be miss, arba daugiau nei 80 % 300-ų.</li>
-      <li><strong>C</strong> – daugiau nei 60 % 300-ų.</li>
-      <li><strong>D</strong> – visi kiti atvejai.</li>
+      <li><strong>SS</strong> – 100 % (visi 300).</li>
+      <li><strong>S</strong> – bent 95 % ir nė vieno miss.</li>
+      <li><strong>A</strong> – bent 90 % (taip pat ir 95 % ar daugiau, jei buvo miss'ų).</li>
+      <li><strong>B</strong> – bent 80 %.</li>
+      <li><strong>C</strong> – bent 70 %.</li>
+      <li><strong>D</strong> – mažiau nei 70 %.</li>
     </ul>
   </details>
 </section>

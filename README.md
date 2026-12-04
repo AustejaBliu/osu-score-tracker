@@ -99,5 +99,5 @@ Vientisumo taisyklės:
 ## Trečiųjų šalių ištekliai
 
 - Beatmap'ų metaduomenys: osu! (ppy Pty Ltd), gauti per osu.direct API veidrodį. osu! logotipas ir paveikslėliai nenaudojami.
-- Tikslumo ir rangų formulės: [osu! wiki – Accuracy](https://osu.ppy.sh/wiki/en/Gameplay/Accuracy), [Grade](https://osu.ppy.sh/wiki/en/Gameplay/Grade).
+- Tikslumo ir rangų formulės: [osu! wiki – Accuracy](https://osu.ppy.sh/wiki/en/Gameplay/Accuracy), rangai pagal osu!(lazer): [Feature comparison](https://osu.ppy.sh/wiki/en/Client/Release_stream/Lazer/Feature_comparison).
 - DI pagalba: Claude (Anthropic) naudotas planuojant ir rašant kodą. Visas kodas peržiūrėtas ir suprastas.

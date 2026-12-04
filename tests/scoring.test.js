@@ -22,18 +22,19 @@ test('rangas: SS tik kai visi 300', () => {
   assert.equal(calculateGrade(hits(500)), 'SS');
 });
 
-test('rangas: S reikalauja >90 % 300, ≤1 % 50 ir 0 miss', () => {
-  assert.equal(calculateGrade(hits(95, 5)), 'S');
-  assert.equal(calculateGrade(hits(95, 4, 0, 1)), 'A'); // vienas miss → nebe S
-  assert.equal(calculateGrade(hits(95, 3, 2)), 'A'); // 2 % 50-ų → nebe S
+// hits(n300, n100, n50, nmiss); tikslumas = (300·a + 100·b + 50·c) / (300 · visi)
+test('rangas (lazer): S – ≥ 95 % ir 0 miss', () => {
+  assert.equal(calculateGrade(hits(37, 3)), 'S');        // lygiai 95.00 % – riba įskaičiuojama
+  assert.equal(calculateGrade(hits(97, 2, 0, 1)), 'A');  // 97.67 %, bet vienas miss → A
+  assert.equal(calculateGrade(hits(36, 4)), 'A');        // 93.33 %
 });
 
-test('rangas: A, B, C, D ribos', () => {
-  assert.equal(calculateGrade(hits(85, 15)), 'A');
-  assert.equal(calculateGrade(hits(85, 14, 0, 1)), 'B');
-  assert.equal(calculateGrade(hits(75, 25)), 'B');
-  assert.equal(calculateGrade(hits(75, 24, 0, 1)), 'C');
-  assert.equal(calculateGrade(hits(50, 50)), 'D');
+test('rangas (lazer): A, B, C, D ribos pagal tikslumą', () => {
+  assert.equal(calculateGrade(hits(36, 3, 0, 1)), 'A');  // 92.50 % su miss
+  assert.equal(calculateGrade(hits(7, 3)), 'B');         // lygiai 80.00 %
+  assert.equal(calculateGrade(hits(69, 31)), 'C');       // 79.33 %
+  assert.equal(calculateGrade(hits(11, 9)), 'C');        // lygiai 70.00 %
+  assert.equal(calculateGrade(hits(50, 50)), 'D');       // 66.67 %
 });
 
 // Progreso link tikslo skaičiavimas (be DB – importuojama tik grynoji funkcija)
