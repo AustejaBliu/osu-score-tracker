@@ -25,15 +25,9 @@ router.get('/beatmaps/:id', (req, res, next) => {
   const set = id && beatmaps.getSetWithBeatmaps(id);
   if (!set) return next(); // → 404
 
-  // Kurio sudėtingumo lyderių lentelę rodyti: ?diff=ID arba sunkiausio
-  const diffId = toId(req.query.diff);
-  const selected = set.beatmaps.find((b) => b.id === diffId) ?? set.beatmaps.at(-1);
-
   res.render('pages/beatmaps/detail', {
     title: `${set.artist} – ${set.title}`,
     set,
-    selected,
-    leaderboard: selected ? beatmaps.getLeaderboard(selected.id, 10) : [],
   });
 });
 

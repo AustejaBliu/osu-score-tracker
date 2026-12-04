@@ -1,7 +1,7 @@
 <%- include('../../partials/header') %>
 
 <h1>Beatmap'ai</h1>
-<p class="muted">Tik tikri, osu! patvirtinti beatmap'ai. Pasirinkite dainą, kad pamatytumėte jos lyderių lentelę.</p>
+<p class="muted">Tik tikri, osu! patvirtinti beatmap'ai. Pasirinkite dainą, kad pamatytumėte jos sudėtingumus.</p>
 
 <form action="/beatmaps" method="get" class="filter-bar" role="search" aria-label="Beatmap'ų paieška">
   <div class="field">
@@ -58,7 +58,7 @@
         <ul class="diff-list" aria-label="Sudėtingumai">
           <% for (const b of set.beatmaps) { %>
             <li>
-              <a href="/beatmaps/<%= set.id %>?diff=<%= b.id %>">
+              <a href="/beatmaps/<%= set.id %>">
                 <span class="star">★ <%= fmt.stars(b.star_rating) %></span><span class="diff-name"><%= b.difficulty_name %></span>
               </a>
             </li>

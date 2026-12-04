@@ -3,7 +3,6 @@
 const express = require('express');
 const { requireRole } = require('../middleware/auth');
 const beatmaps = require('../models/beatmapModel');
-const stats = require('../models/statsModel');
 const { validateBeatmapset, validateBeatmap, formatLength } = require('../services/beatmapValidation');
 const { STATUSES } = require('../services/filters');
 
@@ -13,10 +12,8 @@ router.use(requireRole('admin'));
 const toId = (value) => (/^\d{1,9}$/.test(value) ? Number(value) : null);
 const flash = (req, type, message) => { req.session.flash = { type, message }; };
 
-// ===== Skydelis =====
-router.get('/', (req, res) => {
-  res.render('pages/admin/dashboard', { title: 'Administravimas', overview: stats.getOverview() });
-});
+// /admin → iškart į katalogą (atskiro skydelio nereikia)
+router.get('/', (req, res) => res.redirect('/admin/beatmaps'));
 
 // ===== Beatmapset'ai (dainos) =====
 router.get('/beatmaps', (req, res) => {

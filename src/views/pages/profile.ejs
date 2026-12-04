@@ -10,6 +10,7 @@
 
 <dl class="details">
   <dt>Naudotojo vardas</dt><dd><%= currentUser.username %></dd>
+  <dt>El. paštas</dt><dd><%= currentUser.email %></dd>
   <dt>Rolė</dt><dd><%= currentUser.role === 'admin' ? 'Administratorius' : 'Žaidėjas' %></dd>
   <dt>Užsiregistravo</dt><dd><time datetime="<%= currentUser.created_at %>"><%= currentUser.created_at.slice(0, 10) %></time></dd>
 </dl>
@@ -17,14 +18,10 @@
 <%- include('../partials/playerStats', { stats }) %>
 
 <section aria-labelledby="edit-heading" class="form-page">
-  <h2 id="edit-heading">Profilio nustatymai</h2>
+  <h2 id="edit-heading">Tikslumo tikslas</h2>
   <%- include('../partials/errorSummary', { errors }) %>
   <form action="/profilis" method="post" class="form-card">
     <input type="hidden" name="_csrf" value="<%= csrfToken() %>">
-    <%- include('../partials/field', {
-      name: 'email', label: 'El. paštas', type: 'email', value: values.email, error: errors.email,
-      autocomplete: 'email', required: true, hint: null, attrs: 'maxlength="254"',
-    }) %>
     <%- include('../partials/field', {
       name: 'target_accuracy', label: 'Tikslumo tikslas (%)', type: 'number', value: values.target_accuracy,
       error: errors.target_accuracy, hint: 'Nuo 50 iki 100. Palikite tuščią, jei tikslo nenorite.',

@@ -67,14 +67,10 @@ test('T04 Neteisingas slaptažodis', async () => {
   assert.match(r.text, /Neteisingas naudotojo vardas/);
 });
 
-test('T05 Po 5 nesėkmingų bandymų prisijungti neleidžiama', async () => {
-  const c = client();
-  await c.get('/prisijungti');
-  const codes = [];
-  for (let i = 0; i < 6; i++) {
-    codes.push((await c.post('/prisijungti', { login: 'spejimo_taikinys', password: 'x' })).status);
-  }
-  assert.deepEqual(codes, [401, 401, 401, 401, 401, 429]);
+test('T05 Svetimo rezultato peržiūrėti negalima', async () => {
+  const c = await loggedIn('demo_player'); // rezultatas 10 priklauso aim_enjoyer
+  assert.equal((await c.get('/rezultatai/10')).status, 403);
+  assert.equal((await client().get('/rezultatai/10')).status, 302); // svečias → prisijungimas
 });
 
 test('T06 Atsijungimas', async () => {
@@ -88,9 +84,11 @@ test('T06 Atsijungimas', async () => {
 
 test('T07 Forma be CSRF žetono atmetama', async () => {
   const c = await loggedIn('demo_player');
-  const r = await c.post('/profilis', { email: 'pakeistas@test.lt' }, { csrf: false });
+  const target = () => db().prepare("SELECT target_accuracy AS t FROM users WHERE username = 'demo_player'").get().t;
+  const before = target();
+  const r = await c.post('/profilis', { target_accuracy: '55' }, { csrf: false });
   assert.equal(r.status, 403);
-  assert.equal(db().prepare("SELECT email FROM users WHERE username = 'demo_player'").get().email, 'player@example.com');
+  assert.equal(target(), before);
 });
 
 test('T08 SQL injekcija paieškoje neveikia', async () => {
@@ -154,10 +152,11 @@ test('T14 Sukurti rezultatą su ekrano nuotrauka', async () => {
 });
 
 test('T15 Peržiūrėti rezultatą ir jo nuotrauką', async () => {
-  const page = await client().get(`/rezultatai/${newId}`);
+  const c = await loggedIn('demo_player');
+  const page = await c.get(`/rezultatai/${newId}`);
   assert.equal(page.status, 200);
   assert.match(page.text, /Kaip apskaičiuota/);
-  const img = await fetch(`${srv.base}/rezultatai/${newId}/nuotrauka`);
+  const img = await fetch(`${srv.base}/rezultatai/${newId}/nuotrauka`, { headers: { Cookie: c.cookieHeader() } });
   assert.equal(img.headers.get('content-type'), 'image/png');
   assert.ok(Buffer.from(await img.arrayBuffer()).equals(PNG));
 });

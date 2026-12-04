@@ -8,7 +8,6 @@
   </div>
 
   <dl class="details">
-    <dt>Žaidėjas</dt><dd><%= score.username %></dd>
     <dt>Beatmap'as</dt><dd><%= score.artist %> – <%= score.title %> [<%= score.difficulty_name %>]</dd>
     <dt>Tikslumas</dt><dd><%= fmt.accuracy(score.accuracy) %> (<%= score.grade %>)</dd>
     <dt>Taškai</dt><dd><%= fmt.number(score.score) %></dd>

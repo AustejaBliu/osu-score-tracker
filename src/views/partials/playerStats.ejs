@@ -9,14 +9,6 @@
       <span class="stat-value"><%= s.summary.avg_accuracy != null ? fmt.accuracy(s.summary.avg_accuracy) : '–' %></span>
       <span class="stat-label">vidutinis tikslumas (visi)</span>
     </li>
-    <li class="stat">
-      <span class="stat-value"><%= s.sShare != null ? s.sShare + ' %' : '–' %></span>
-      <span class="stat-label">S ir SS rangų dalis</span>
-    </li>
-    <li class="stat">
-      <span class="stat-value"><%= s.summary.hardest_stars != null ? '★ ' + fmt.stars(s.summary.hardest_stars) : '–' %></span>
-      <span class="stat-label">sunkiausias žaistas</span>
-    </li>
   </ul>
 </section>
 
@@ -42,7 +34,6 @@
       <% } else { %>
         Iki tikslo trūksta <strong><%= s.progress.gap.toFixed(2) %> procentinio punkto</strong>.
       <% } %>
-      Tikslą pasiekė arba viršijo <strong><%= s.atTargetCount %></strong> iš <%= s.summary.count %> rezultatų.
     </p>
     <p class="hint">
       Skaičiavimas: progresas = paskutinių <%= s.recent.count %> rezultatų vidutinis tikslumas ÷ tikslas × 100

@@ -30,9 +30,8 @@ test('sudėtingumas: objektų negali būti daugiau nei max combo', () => {
 });
 
 test('profilis: tikslas neprivalomas, bet turi būti 50–100', () => {
-  assert.equal(validateProfile({ email: 'a@b.lt', target_accuracy: '' }).data.target_accuracy, null);
-  assert.equal(validateProfile({ email: 'a@b.lt', target_accuracy: '97,5' }).data.target_accuracy, 97.5);
-  assert.ok(validateProfile({ email: 'a@b.lt', target_accuracy: '120' }).errors.target_accuracy);
-  assert.ok(validateProfile({ email: 'a@b.lt', target_accuracy: '30' }).errors.target_accuracy);
-  assert.ok(validateProfile({ email: 'blogas', target_accuracy: '' }).errors.email);
+  assert.equal(validateProfile({ target_accuracy: '' }).data.target_accuracy, null);
+  assert.equal(validateProfile({ target_accuracy: '97,5' }).data.target_accuracy, 97.5);
+  assert.ok(validateProfile({ target_accuracy: '120' }).errors.target_accuracy);
+  assert.ok(validateProfile({ target_accuracy: '30' }).errors.target_accuracy);
 });

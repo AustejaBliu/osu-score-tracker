@@ -14,12 +14,10 @@ const insertStmt = db.prepare(`
   INSERT INTO users (username, email, password_hash, role)
   VALUES (?, ?, ?, 'player')`); // registruojantis rolė visada 'player'
 
-const emailTakenByOtherStmt = db.prepare('SELECT 1 FROM users WHERE email = ? AND id <> ?');
-const updateProfileStmt = db.prepare('UPDATE users SET email = ?, target_accuracy = ? WHERE id = ?');
+const updateTargetStmt = db.prepare('UPDATE users SET target_accuracy = ? WHERE id = ?');
 
 module.exports = {
-  emailTakenByOther: (email, id) => Boolean(emailTakenByOtherStmt.get(email, id)),
-  updateProfile: (id, { email, target_accuracy }) => updateProfileStmt.run(email, target_accuracy, id),
+  updateTarget: (id, target) => updateTargetStmt.run(target, id),
   findById: (id) => findByIdStmt.get(id),
   findForLogin: (login) => findForLoginStmt.get(login, login),
   usernameExists: (username) => Boolean(usernameExistsStmt.get(username)),

@@ -1,4 +1,4 @@
-// Rezultatų CRUD. Žaidėjas valdo tik savo rezultatus; administratorius gali juos šalinti (moderavimas).
+// Rezultatų CRUD. Žaidėjas mato ir valdo tik savo rezultatus (savininko taisyklė).
 const express = require('express');
 const scores = require('../models/scoreModel');
 const beatmaps = require('../models/beatmapModel');
@@ -12,13 +12,12 @@ const router = express.Router();
 
 const toId = (value) => (/^\d{1,9}$/.test(value) ? Number(value) : null);
 
-// Teisės
+// Savininko taisyklė: rezultatą mato, redaguoti ir trinti gali tik jį įrašęs žaidėjas
 const isOwner = (user, score) => Boolean(user) && score.user_id === user.id;
-const canDelete = (user, score) => isOwner(user, score) || user?.role === 'admin';
 
 function forbidden(res) {
   res.status(403).render('pages/error', {
-    title: 'Prieiga uždrausta', status: 403, message: 'Galite keisti tik savo rezultatus.',
+    title: 'Prieiga uždrausta', status: 403, message: 'Galite matyti ir keisti tik savo rezultatus.',
   });
 }
 
@@ -87,17 +86,14 @@ router.post('/rezultatai', requireAuth, upload.receiveScreenshot, verifyCsrf, (r
   res.redirect(`/rezultatai/${id}`);
 });
 
-// ===== Peržiūra (vieša – rezultatai matomi ir lyderių lentelėse) =====
-router.get('/rezultatai/:id', loadScore, (req, res) => {
-  res.render('pages/scores/detail', {
-    title: `${req.score.username}: ${req.score.title}`,
-    score: req.score,
-    canEdit: isOwner(req.user, req.score),
-    canDelete: canDelete(req.user, req.score),
-  });
+// ===== Peržiūra (tik savininkas) =====
+router.get('/rezultatai/:id', requireAuth, loadScore, (req, res) => {
+  if (!isOwner(req.user, req.score)) return forbidden(res);
+  res.render('pages/scores/detail', { title: req.score.title, score: req.score });
 });
 
-router.get('/rezultatai/:id/nuotrauka', loadScore, (req, res, next) => {
+router.get('/rezultatai/:id/nuotrauka', requireAuth, loadScore, (req, res, next) => {
+  if (!isOwner(req.user, req.score)) return forbidden(res);
   const filePath = upload.screenshotPath(req.score.screenshot_path);
   if (!filePath) return next('route');
   res.sendFile(filePath, { headers: { 'Cache-Control': 'private, max-age=3600' } }, (err) => {
@@ -150,20 +146,19 @@ router.post('/rezultatai/:id', requireAuth, loadScore, upload.receiveScreenshot,
   res.redirect(`/rezultatai/${old.id}`);
 });
 
-// ===== Šalinimas su patvirtinimu (savininkas arba administratorius) =====
+// ===== Šalinimas su patvirtinimu (tik savininkas) =====
 router.get('/rezultatai/:id/trinti', requireAuth, loadScore, (req, res) => {
-  if (!canDelete(req.user, req.score)) return forbidden(res);
+  if (!isOwner(req.user, req.score)) return forbidden(res);
   res.render('pages/scores/confirmDelete', { title: 'Ištrinti rezultatą', score: req.score });
 });
 
 router.post('/rezultatai/:id/trinti', requireAuth, loadScore, (req, res) => {
-  if (!canDelete(req.user, req.score)) return forbidden(res);
+  if (!isOwner(req.user, req.score)) return forbidden(res);
   scores.remove(req.score.id);
   upload.deleteScreenshot(req.score.screenshot_path);
 
   req.session.flash = { type: 'success', message: 'Rezultatas ištrintas.' };
-  // Savininkas grįžta į savo sąrašą, administratorius – į beatmap'o puslapį
-  res.redirect(isOwner(req.user, req.score) ? '/mano-rezultatai' : `/beatmaps/${req.score.set_id}`);
+  res.redirect('/mano-rezultatai');
 });
 
 module.exports = router;

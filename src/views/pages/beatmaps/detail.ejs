@@ -30,67 +30,24 @@
         <th scope="col">Objektai</th>
         <th scope="col">Max combo</th>
         <th scope="col">Rezultatų</th>
+        <% if (currentUser) { %><th scope="col"><span class="visually-hidden">Veiksmai</span></th><% } %>
       </tr>
     </thead>
     <tbody>
       <% for (const b of set.beatmaps) { %>
-        <tr <% if (selected && b.id === selected.id) { %>class="row-selected"<% } %>>
-          <th scope="row">
-            <a href="?diff=<%= b.id %>#leaderboard" <% if (selected && b.id === selected.id) { %>aria-current="true"<% } %>><%= b.difficulty_name %></a>
-          </th>
+        <tr>
+          <th scope="row"><%= b.difficulty_name %></th>
           <td><%= fmt.stars(b.star_rating) %></td>
           <td><%= fmt.number(b.object_count) %></td>
           <td><%= fmt.number(b.max_combo) %></td>
           <td><%= b.score_count %></td>
+          <% if (currentUser) { %>
+            <td><a href="/rezultatai/naujas?beatmap=<%= b.id %>">Įrašyti rezultatą<span class="visually-hidden">: <%= b.difficulty_name %></span></a></td>
+          <% } %>
         </tr>
       <% } %>
     </tbody>
   </table>
 </div>
-
-<% if (selected) { %>
-  <h2 id="leaderboard">Lyderių lentelė: <%= selected.difficulty_name %></h2>
-  <p class="muted">Rodomas geriausias kiekvieno žaidėjo rezultatas.</p>
-  <% if (leaderboard.length === 0) { %>
-    <p class="empty-state">
-      Šiame sudėtingume rezultatų dar nėra.
-      <% if (currentUser) { %><a href="/rezultatai/naujas?beatmap=<%= selected.id %>">Įrašyk pirmą!</a><% } %>
-    </p>
-  <% } else { %>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">#</th>
-            <th scope="col">Žaidėjas</th>
-            <th scope="col">Taškai</th>
-            <th scope="col">Tikslumas</th>
-            <th scope="col">Combo</th>
-            <th scope="col">Miss</th>
-            <th scope="col">Rangas</th>
-            <th scope="col">Data</th>
-          </tr>
-        </thead>
-        <tbody>
-          <% leaderboard.forEach((s, i) => { %>
-            <tr>
-              <td><%= i + 1 %></td>
-              <td><a href="/rezultatai/<%= s.id %>"><%= s.username %></a></td>
-              <td><%= fmt.number(s.score) %></td>
-              <td><%= fmt.accuracy(s.accuracy) %></td>
-              <td><%= fmt.number(s.combo) %>x</td>
-              <td><%= s.nmiss %></td>
-              <td><%- include('../../partials/grade', { grade: s.grade }) %></td>
-              <td><time datetime="<%= s.played_at %>"><%= s.played_at %></time></td>
-            </tr>
-          <% }) %>
-        </tbody>
-      </table>
-    </div>
-  <% } %>
-  <% if (currentUser) { %>
-    <p><a class="btn" href="/rezultatai/naujas?beatmap=<%= selected.id %>">Įrašyti rezultatą šiame sudėtingume</a></p>
-  <% } %>
-<% } %>
 
 <%- include('../../partials/footer') %>

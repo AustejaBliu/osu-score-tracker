@@ -1,17 +1,12 @@
 // Vieši informaciniai puslapiai ir temos pasirinkimas.
 const express = require('express');
-const stats = require('../models/statsModel');
 
 const router = express.Router();
 const THEMES = ['light', 'dark'];
 const ONE_YEAR = 365 * 24 * 60 * 60 * 1000;
 
 router.get('/', (req, res) => {
-  res.render('pages/home', {
-    title: 'Pradžia',
-    overview: stats.getOverview(),
-    latestScores: stats.getLatestScores(5),
-  });
+  res.render('pages/home', { title: 'Pradžia' });
 });
 
 router.get('/apie', (req, res) => {

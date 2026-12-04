@@ -54,9 +54,9 @@ Tie patys apribojimai tikrinami ir programoje (`src/services/*Validation.js`), k
 
 | Esybė | Create | Read | Update | Delete | Kas gali |
 |---|---|---|---|---|---|
-| `scores` | ✔ | ✔ | ✔ | ✔ (su patvirtinimu) | Savininkas; administratorius tik šalina (moderavimas) |
+| `scores` | ✔ | ✔ | ✔ | ✔ (su patvirtinimu) | Tik savininkas (mato ir keičia tik savo rezultatus) |
 | `beatmapsets` | ✔ | ✔ | ✔ | ✔ (tik be rezultatų) | Administratorius; skaityti gali visi |
 | `beatmaps` | ✔ | ✔ | ✔ | ✔ (tik be rezultatų) | Administratorius; skaityti gali visi |
-| `users` | ✔ (registracija) | ✔ (profilis) | ✔ (el. paštas, tikslas) | – | Pats naudotojas |
+| `users` | ✔ (registracija) | ✔ (profilis) | ✔ (tikslumo tikslas) | – | Pats naudotojas |
 
-**Pagrįsti apribojimai:** naudotojo vardas po registracijos nekeičiamas, nes jis rodomas lyderių lentelėse kaip žaidėjo tapatybė. Rolės keitimo sąsajos nėra (saugumo sprendimas). Paskyrų šalinimas sąmoningai neįgyvendintas: tai nėra pagrindinis darbo scenarijus, o duomenų bazėje `ON DELETE CASCADE` užtikrina, kad ištrynus naudotoją neliktų jo rezultatų.
+**Pagrįsti apribojimai:** naudotojo vardas ir el. paštas po registracijos nekeičiami – jais prisijungiama, o profilyje keičiamas tik tikslumo tikslas. Rolės keitimo sąsajos nėra (saugumo sprendimas). Paskyrų šalinimas sąmoningai neįgyvendintas: tai nėra pagrindinis darbo scenarijus, o duomenų bazėje `ON DELETE CASCADE` užtikrina, kad ištrynus naudotoją neliktų jo rezultatų.

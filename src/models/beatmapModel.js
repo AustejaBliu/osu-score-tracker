@@ -57,17 +57,6 @@ const beatmapByIdStmt = db.prepare(`
   FROM beatmaps b JOIN beatmapsets bs ON bs.id = b.set_id
   WHERE b.id = ?`);
 
-// Lyderių lentelė: geriausias kiekvieno žaidėjo rezultatas tame sudėtingume.
-const leaderboardStmt = db.prepare(`
-  SELECT * FROM (
-    SELECT s.id, s.score, s.accuracy, s.grade, s.combo, s.nmiss, s.played_at, u.username,
-           ROW_NUMBER() OVER (PARTITION BY s.user_id ORDER BY s.score DESC, s.accuracy DESC, s.id) AS rn
-    FROM scores s JOIN users u ON u.id = s.user_id
-    WHERE s.beatmap_id = ?
-  ) WHERE rn = 1
-  ORDER BY score DESC, accuracy DESC
-  LIMIT ?`);
-
 // Asinchroninei paieškai rezultato formoje (grąžinama JSON).
 const pickerSearchStmt = db.prepare(`
   SELECT b.id, b.difficulty_name, b.star_rating, b.object_count, b.max_combo, bs.title, bs.artist
@@ -86,7 +75,6 @@ module.exports = {
   searchSets,
   getSetWithBeatmaps,
   getBeatmapById: (id) => beatmapByIdStmt.get(id),
-  getLeaderboard: (beatmapId, limit = 10) => leaderboardStmt.all(beatmapId, limit),
   searchForPicker: (q) => pickerSearchStmt.all({ q: likePattern(q) }),
   listForSelect: () => allForSelectStmt.all(),
 };

@@ -4,7 +4,6 @@ const bcrypt = require('bcryptjs');
 const users = require('../models/userModel');
 const { validateRegistration, validateLogin, PASSWORD_MIN } = require('../services/validation');
 const { requireGuest, requireAuth } = require('../middleware/auth');
-const limiter = require('../middleware/loginLimiter');
 
 const router = express.Router();
 const BCRYPT_COST = 12;
@@ -72,20 +71,14 @@ router.post('/prisijungti', requireGuest, async (req, res) => {
 
   if (Object.keys(errors).length > 0) return renderError(422, null);
 
-  if (limiter.isBlocked(req, values.login)) {
-    return renderError(429, 'Per daug nesėkmingų bandymų. Pabandykite po 15 minučių.');
-  }
-
   const user = users.findForLogin(values.login);
   const ok = await bcrypt.compare(password, user ? user.password_hash : DUMMY_HASH);
 
   if (!user || !ok) {
-    limiter.recordFailure(req, values.login);
     // Bendras pranešimas – neišduodame, ar egzistuoja toks naudotojas.
     return renderError(401, 'Neteisingas naudotojo vardas / el. paštas arba slaptažodis.');
   }
 
-  limiter.reset(req, values.login);
   const returnTo = await startSession(req, user.id);
   req.session.flash = { type: 'success', message: `Sveiki sugrįžę, ${user.username}!` };
   res.redirect(safeReturnTo(returnTo));

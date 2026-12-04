@@ -46,14 +46,6 @@
       <span class="stat-value"><%= summary.avg_accuracy != null ? fmt.accuracy(summary.avg_accuracy) : '–' %></span>
       <span class="stat-label">vidutinis tikslumas</span>
     </li>
-    <li class="stat">
-      <span class="stat-value"><%= summary.count ? Math.round(summary.s_count / summary.count * 100) + ' %' : '–' %></span>
-      <span class="stat-label">S ir SS rangų dalis</span>
-    </li>
-    <li class="stat">
-      <span class="stat-value"><%= summary.hardest_stars != null ? '★ ' + fmt.stars(summary.hardest_stars) : '–' %></span>
-      <span class="stat-label">sunkiausias žaistas</span>
-    </li>
   </ul>
 </section>
 

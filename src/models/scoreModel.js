@@ -38,10 +38,7 @@ function summaryByUser(userId, filters) {
   const { sql, params } = buildUserWhere(userId, filters);
   return db.prepare(`
     SELECT COUNT(*)                                   AS count,
-           ROUND(AVG(s.accuracy), 2)                  AS avg_accuracy,
-           MAX(s.score)                               AS best_score,
-           MAX(b.star_rating)                         AS hardest_stars,
-           SUM(CASE WHEN s.grade IN ('SS', 'S') THEN 1 ELSE 0 END) AS s_count
+           ROUND(AVG(s.accuracy), 2)                  AS avg_accuracy
     FROM scores s
     JOIN beatmaps b     ON b.id = s.beatmap_id
     JOIN beatmapsets bs ON bs.id = b.set_id
@@ -78,12 +75,8 @@ const recentAccuracyStmt = db.prepare(`
     SELECT accuracy FROM scores WHERE user_id = ? ORDER BY played_at DESC, id DESC LIMIT ?
   )`);
 
-const countAtLeastStmt = db.prepare(`
-  SELECT COUNT(*) AS count FROM scores WHERE user_id = ? AND accuracy >= ?`);
-
 // Geriausi žaidėjo rezultatai pagal taškus
 const topScoresStmt = db.prepare(`${DETAIL_SELECT} WHERE s.user_id = ? ORDER BY s.score DESC LIMIT ?`);
 
 module.exports.recentAccuracy = (userId, n = 10) => recentAccuracyStmt.get(userId, n);
-module.exports.countAtLeast = (userId, accuracy) => countAtLeastStmt.get(userId, accuracy).count;
 module.exports.topScores = (userId, limit = 10) => topScoresStmt.all(userId, limit);

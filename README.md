@@ -73,11 +73,11 @@ docs/               ER diagrama, duomenų modelis, testų matrica
 
 | Rolė | Galimybės |
 |---|---|
-| Svečias | beatmap'ų paieška (pavadinimas, ★ intervalas, statusas), lyderių lentelės, rezultatų peržiūra, tema |
-| Žaidėjas | savo rezultatų CRUD su ekrano nuotrauka, paieška (daina, rangas, min. tikslumas, min. ★), profilis su progresu link tikslo, spausdinama suvestinė |
-| Administratorius | dainų (beatmapset'ų) ir sudėtingumų CRUD, rezultatų moderavimas (šalinimas) |
+| Svečias | beatmap'ų paieška (pavadinimas, ★ intervalas, statusas), dainos sudėtingumų peržiūra, tema |
+| Žaidėjas | savo rezultatų CRUD su ekrano nuotrauka (svetimų rezultatų nemato), paieška (daina, rangas, min. tikslumas, min. ★), profilis su tikslumo tikslu ir progresu link jo, spausdinama suvestinė |
+| Administratorius | dainų (beatmapset'ų) ir sudėtingumų CRUD |
 
-Pagrindiniai adresai: `/beatmaps`, `/mano-rezultatai`, `/rezultatai/naujas`, `/profilis`, `/profilis/ataskaita`, `/admin`.
+Pagrindiniai adresai: `/beatmaps`, `/mano-rezultatai`, `/rezultatai/naujas`, `/profilis`, `/profilis/ataskaita`, `/admin/beatmaps`.
 
 ## Duomenų bazė
 

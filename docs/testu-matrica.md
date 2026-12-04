@@ -21,9 +21,9 @@ Integraciniai testai paleidžia tikrą serverį su laikina duomenų baze (pradin
 | T02 | Saugumas | XSS naudotojo varde | `<script>alert(1)</script>` | 422, reikšmė užkoduota | 422; HTML yra tik `&lt;script&gt;…` | ✅ |
 | T03 | Saugumas | Prisijungus sukuriama nauja sesija | admin / Admin123! | 302, naujas sesijos ID (apsauga nuo session fixation) | 302; sesijos ID pasikeitė | ✅ |
 | T04 | Netinkama įvestis | Neteisingas slaptažodis | admin / blogas | 401, bendras pranešimas | 401 „Neteisingas naudotojo vardas / el. paštas arba slaptažodis.“ | ✅ |
-| T05 | Saugumas | Slaptažodžių spėliojimas | 6 nesėkmingi bandymai | 5× 401, tada 429 | 401, 401, 401, 401, 401, 429 | ✅ |
+| T05 | Neleistina prieiga | Svetimo rezultato peržiūra | demo_player → GET /rezultatai/10 (aim_enjoyer); svečias → tas pats URL | 403; svečiui 302 → /prisijungti | 403; 302 → /prisijungti | ✅ |
 | T06 | Teigiamas | Atsijungimas | POST /atsijungti | 302; /profilis → prisijungimas | 302 → /; /profilis → /prisijungti | ✅ |
-| T07 | Saugumas | Forma be CSRF žetono | POST /profilis be `_csrf` | 403, duomenys nepakeisti | 403; el. paštas liko player@example.com | ✅ |
+| T07 | Saugumas | Forma be CSRF žetono | POST /profilis target_accuracy=55 be `_csrf` | 403, duomenys nepakeisti | 403; tikslas nepakito | ✅ |
 | T08 | Saugumas | SQL injekcija paieškoje | `' OR 1=1 --` | 200, 0 rezultatų, be klaidos | 200; 0 dainų | ✅ |
 | T09 | Saugumas | HTTP saugumo antraštės | GET / | CSP, nosniff, nėra X-Powered-By | Visos antraštės yra; X-Powered-By nėra | ✅ |
 | T10 | Neleistina prieiga | Svečias atidaro apsaugotus URL | /mano-rezultatai, /rezultatai/naujas, /profilis, /admin | 302 → /prisijungti | Visi 4: 302 → /prisijungti | ✅ |
@@ -31,7 +31,7 @@ Integraciniai testai paleidžia tikrą serverį su laikina duomenų baze (pradin
 | T12 | Neleistina prieiga | Svetimo rezultato redagavimas | demo_player → rezultatas Nr. 10 (aim_enjoyer) | 403, duomenys nepakeisti | 403 (forma), 403 (POST); taškai nepakito | ✅ |
 | T13 | Neleistina prieiga | Svetimo rezultato trynimas | demo_player POST /rezultatai/10/trinti | 403, įrašas lieka | 403; įrašas lieka DB | ✅ |
 | T14 | Teigiamas | Sukurti rezultatą su ekrano nuotrauka | DISCO PRINCE [Normal]: 190/4/0/0, combo 314, PNG „../../evil.png“ | 302; 98.63 %, rangas S; failas atsitiktiniu vardu | 302 → /rezultatai/18; 98.63 %, S; `UUID.png` | ✅ |
-| T15 | Teigiamas | Peržiūrėti rezultatą ir nuotrauką | GET /rezultatai/18 ir /nuotrauka | 200, formulė; image/png | 200; „Kaip apskaičiuota“ rodoma; image/png, baitai identiški | ✅ |
+| T15 | Teigiamas | Savininkas peržiūri rezultatą ir nuotrauką | demo_player: GET /rezultatai/18 ir /nuotrauka | 200, formulė; image/png | 200; „Kaip apskaičiuota“ rodoma; image/png, baitai identiški | ✅ |
 | T16 | Teigiamas | Redaguoti rezultatą | 194/0/0/0 | Tikslumas ir rangas perskaičiuoti | 302; 100 %, SS | ✅ |
 | T17 | Teigiamas | Ištrinti rezultatą su patvirtinimu | GET ir POST …/trinti | Patvirtinimas; įrašas ir failas ištrinti | Patvirtinimo puslapis; 302; įrašas 404; uploads/ tuščias | ✅ |
 | T18 | Netinkama įvestis | Paspaudimų suma nesutampa | 100/4/0/0 (= 104, reikia 194) | 422 | 422 „…turi būti lygu 194 (dabar 104)“ | ✅ |
@@ -54,13 +54,13 @@ Patikrinta su Chromium 158 (Playwright), axe-core 4.14.1 ir W3C Nu HTML Checker 
 
 | ID | Sritis | Scenarijus | Laukiamas rezultatas | Faktinis rezultatas | Būsena |
 |---|---|---|---|---|---|
-| U01 | Prisitaikantis dizainas | 375 px pločio ekranas | Nėra horizontalaus slinkimo | 20 puslapių: plotis 375 px | ✅ |
-| U02 | Mastelis | 200 % (640 CSS px) | Turinys telpa | 20 puslapių: plotis ≤ 640 px | ✅ |
+| U01 | Prisitaikantis dizainas | 375 px pločio ekranas | Nėra horizontalaus slinkimo | 19 puslapių: plotis 375 px | ✅ |
+| U02 | Mastelis | 200 % (640 CSS px) | Turinys telpa | 19 puslapių: plotis ≤ 640 px | ✅ |
 | U03 | Klaviatūra | Prisijungimas ir forma vien klaviatūra | Logiška Tab seka, Enter pateikia | Prisijungta vien klaviatūra; seka logiška | ✅ |
 | U04 | Fokusas | Nuorodos, mygtukai, laukai | Matomas fokuso rėmelis | 3 px rėmelis visur | ✅ |
 | U05 | Prieinamumas | axe-core WCAG 2.1 AA: kontrastas, žymos, alt | 0 pažeidimų | 0 pažeidimų, šviesi ir tamsi tema | ✅ |
 | U06 | Konsolė | Naršyklės konsolė ir tinklo skydelis | Nėra netikėtų klaidų | Tik sąmoningas 404 puslapis | ✅ |
-| U07 | HTML | W3C Nu HTML Checker, 20 puslapių | 0 klaidų | 0 klaidų | ✅ |
+| U07 | HTML | W3C Nu HTML Checker, 19 puslapių | 0 klaidų | 0 klaidų | ✅ |
 | U08 | CSS | style.css validavimas | 0 klaidų | 0 klaidų | ✅ |
 | U09 | Spausdinimas | Ataskaita → PDF | Be navigacijos, šviesios spalvos | Navigacija ir mygtukai paslėpti | ✅ |
 | U10 | Serverio žurnalas | Viso testavimo metu | Nėra netikėtų klaidų | Klaidų nėra | ✅ |

@@ -10,17 +10,14 @@
     <%- include('../../partials/grade', { grade: score.grade }) %>
     <%= score.title %> <span class="muted">[<%= score.difficulty_name %>]</span>
   </h1>
-  <% if (canEdit || canDelete) { %>
-    <p class="head-actions">
-      <% if (canEdit) { %><a class="btn btn-ghost" href="/rezultatai/<%= score.id %>/redaguoti">Redaguoti</a><% } %>
-      <% if (canDelete) { %><a class="btn btn-danger" href="/rezultatai/<%= score.id %>/trinti">Ištrinti</a><% } %>
-    </p>
-  <% } %>
+  <p class="head-actions">
+    <a class="btn btn-ghost" href="/rezultatai/<%= score.id %>/redaguoti">Redaguoti</a>
+    <a class="btn btn-danger" href="/rezultatai/<%= score.id %>/trinti">Ištrinti</a>
+  </p>
 </div>
 
 <div class="detail-layout">
   <dl class="details">
-    <dt>Žaidėjas</dt><dd><%= score.username %></dd>
     <dt>Atlikėjas</dt><dd><%= score.artist %></dd>
     <dt>Sudėtingumas</dt><dd><%= score.difficulty_name %> (★ <%= fmt.stars(score.star_rating) %>)</dd>
     <dt>Taškai</dt><dd><%= fmt.number(score.score) %></dd>

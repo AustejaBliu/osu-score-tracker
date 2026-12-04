@@ -1,7 +1,6 @@
 <%- include('../../partials/header') %>
 
 <nav aria-label="Kelias" class="breadcrumbs">
-  <a href="/admin">Administravimas</a> <span aria-hidden="true">›</span>
   <a href="/admin/beatmaps">Katalogas</a> <span aria-hidden="true">›</span>
   <a href="/admin/beatmaps/<%= set.id %>"><%= set.title %></a> <span aria-hidden="true">›</span>
   <span><%= beatmap ? beatmap.difficulty_name : 'Naujas sudėtingumas' %></span>

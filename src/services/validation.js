@@ -58,16 +58,9 @@ function validateLogin(body) {
 // Profilio redagavimas: el. paštas ir (nebūtinas) tikslumo tikslas
 function validateProfile(body) {
   const values = {
-    email: str(body.email).trim().toLowerCase(),
     target_accuracy: str(body.target_accuracy).trim().replace(',', '.'),
   };
   const errors = {};
-
-  if (!values.email) {
-    errors.email = 'Įveskite el. pašto adresą.';
-  } else if (values.email.length > 254 || !EMAIL_RE.test(values.email)) {
-    errors.email = 'Neteisingas el. pašto formatas, pvz.: vardas@pastas.lt';
-  }
 
   let target = null;
   if (values.target_accuracy !== '') {
@@ -78,7 +71,7 @@ function validateProfile(body) {
     }
   }
 
-  return { values, errors, data: { email: values.email, target_accuracy: target } };
+  return { values, errors, data: { target_accuracy: target } };
 }
 
 module.exports = { validateRegistration, validateLogin, validateProfile, PASSWORD_MIN };

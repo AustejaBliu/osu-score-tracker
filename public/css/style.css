@@ -249,7 +249,6 @@ legend { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.6rem; padding: 0;
 .danger-link { color: var(--error-text); }
 .row-actions { white-space: nowrap; }
 .row-actions a + a { margin-left: 0.75rem; }
-.row-selected { background: var(--accent-soft); }
 .stat-grid-small .stat-value { font-size: 1.5rem; }
 
 /* ===== Rezultato detalė ===== */
@@ -286,7 +285,7 @@ legend { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.6rem; padding: 0;
 .danger-zone h2 { margin-top: 0; }
 code { background: var(--surface-2); padding: 0.05rem 0.3rem; border-radius: 4px; }
 
-/* ===== Profilis: progresas ir rangų pasiskirstymas ===== */
+/* ===== Profilis: progresas ===== */
 .progress-row { display: flex; align-items: center; gap: 0.75rem; }
 progress {
   flex: 1; height: 1.1rem; max-width: 32rem;
@@ -322,7 +321,7 @@ progress::-moz-progress-bar { background: var(--accent); border-radius: 999px; }
 .stat-grid {
   list-style: none; padding: 0; margin: 1.5rem 0;
   display: grid; gap: 1rem;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 220px));
 }
 .stat {
   background: var(--surface);
@@ -411,7 +410,7 @@ tbody tr:last-child td { border-bottom: none; }
   a { color: #000; text-decoration: none; }
   .table-wrap { overflow: visible; border: 1px solid #bbb; }
   .stat, .explain, .details, .card { box-shadow: none; }
-  .stat-grid { grid-template-columns: repeat(4, 1fr); }
+  .stat-grid { grid-template-columns: repeat(2, 1fr); }
   h2 { break-after: avoid; margin-top: 1.25rem; }
   tr, .stat, .explain { break-inside: avoid; }
   thead { display: table-header-group; } /* antraštė kartojama kiekviename puslapyje */

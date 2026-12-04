@@ -1,4 +1,4 @@
-// Prisijungusio naudotojo profilis, jo redagavimas ir spausdinama ataskaita.
+// Prisijungusio naudotojo profilis, tikslumo tikslas ir spausdinama ataskaita.
 const express = require('express');
 const { requireAuth } = require('../middleware/auth');
 const users = require('../models/userModel');
@@ -19,7 +19,6 @@ function renderProfile(res, status, { values, errors }) {
 router.get('/profilis', requireAuth, (req, res) => {
   renderProfile(res, 200, {
     values: {
-      email: req.user.email,
       target_accuracy: req.user.target_accuracy != null ? String(req.user.target_accuracy) : '',
     },
     errors: {},
@@ -28,13 +27,10 @@ router.get('/profilis', requireAuth, (req, res) => {
 
 router.post('/profilis', requireAuth, (req, res) => {
   const { values, errors, data } = validateProfile(req.body);
-  if (!errors.email && users.emailTakenByOther(data.email, req.user.id)) {
-    errors.email = 'Šis el. paštas jau naudojamas kitos paskyros.';
-  }
   if (Object.keys(errors).length > 0) return renderProfile(res, 422, { values, errors });
 
-  users.updateProfile(req.user.id, data);
-  req.session.flash = { type: 'success', message: 'Profilis atnaujintas.' };
+  users.updateTarget(req.user.id, data.target_accuracy);
+  req.session.flash = { type: 'success', message: 'Tikslumo tikslas išsaugotas.' };
   res.redirect('/profilis');
 });
 
